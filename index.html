@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detailing Devils – Car Price Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.webp">
+<style>
+  :root{
+    --bg:#08080a; --card:#141418; --card2:#1c1c22; --line:#2a2a33; --line2:#36363f;
+    --text:#f4f4f6; --mut:#9a9aa6; --mut2:#6f6f7b;
+    --red:#e11d2e; --red2:#ff3b4a; --red3:#ff6b76;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.55 ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(900px 440px at 50% -160px,#54101a77,transparent),
+               radial-gradient(600px 400px at 90% 90%,#1b103055,transparent)}
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 18px 90px}
+
+  header{padding:72px 0 4px;text-align:center}
+  .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  h1{margin:10px 0 0;font-size:clamp(30px,6vw,42px);letter-spacing:-.5px}
+  h1 span{color:var(--red2)}
+  .sub{color:var(--mut);margin:10px 0 0;font-size:15px}
+
+  .search{position:relative;margin:34px 0 0}
+  .search input{width:100%;padding:18px 20px;font-size:18px;border-radius:16px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--text);outline:none;transition:.18s}
+  .search input::placeholder{color:var(--mut2)}
+  .search input:focus{border-color:var(--red);box-shadow:0 0 0 4px #e11d2e1f}
+  .sugg{position:absolute;left:0;right:0;top:100%;margin-top:8px;background:#121217;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;z-index:5;display:none;
+    box-shadow:0 24px 50px -20px #000}
+  .sugg div{padding:13px 18px;cursor:pointer;display:flex;justify-content:space-between;
+    gap:12px;align-items:center;border-bottom:1px solid var(--line);transition:.12s}
+  .sugg div:last-child{border:0}
+  .sugg div:hover,.sugg div.on{background:var(--card2);padding-left:22px}
+  .sugg small{color:var(--mut2);font-size:12.5px;white-space:nowrap}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 0;justify-content:center}
+  .chip{background:var(--card);border:1px solid var(--line);color:#d4d4dc;padding:7px 15px;
+    border-radius:30px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s}
+  .chip:hover{border-color:var(--red);color:#fff;transform:translateY(-1px)}
+
+
+  .sugg img{object-fit:cover;background:#0e0e12}.pc img.bg{object-fit:cover}
+  .sugg .l{display:flex;align-items:center;gap:12px}
+  .sugg .l img{width:56px;height:38px;border-radius:8px}
+  .pop{margin-top:34px}
+  .pop h3{margin:0 0 12px;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .pc{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));transition:.22s}
+  .pc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0c10}
+  .pc .ph img.bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(22px) brightness(.6) saturate(1.3)}
+  .pc .ph img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .4s;filter:drop-shadow(0 10px 16px #0009)}
+  .pc:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 22px 40px -20px #e11d2e88}
+  .pc:hover img.fg{transform:scale(1.07)}
+  .pc .cap{padding:11px 14px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pc .cap b{font-size:15px}.pc .cap small{color:var(--mut);font-size:12px;white-space:nowrap}
+  .pc .cap i{font-style:normal;color:var(--red2);font-weight:800;transition:.2s}.pc:hover .cap i{transform:translateX(4px)}
+
+  header{padding:46px 0 4px}
+  .logo{width:min(560px,92%);height:auto;display:block;margin:0 auto;animation:float 5s ease-in-out infinite;
+    filter:drop-shadow(0 10px 34px #ff1a2e66)}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  .studio{text-align:center;margin-top:2px;font:700 17px/1.2 Fredoka,'Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ff1a1a;text-shadow:0 2px 14px #ff1a2e66}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .kicker{margin-top:14px}
+  .stats{display:flex;justify-content:center;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+  .stats div{background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:8px 18px;min-width:92px;backdrop-filter:blur(6px)}
+  .stats b{display:block;font-size:22px;letter-spacing:-.5px}
+  .stats span{font-size:10.5px;color:var(--mut);letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  body:after{content:"";position:fixed;inset:-20%;pointer-events:none;opacity:.5;
+    background:conic-gradient(from 0deg at 30% 15%,#e11d2e22,transparent 25%,#6d28d922 50%,transparent 75%,#e11d2e22);
+    filter:blur(80px);animation:spin 45s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .pc{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  .search input{padding-left:52px;background:var(--card) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23ff6b76' stroke-width='2.4' stroke-linecap='round'><circle cx='9' cy='9' r='7'/><path d='M14.5 14.5 20 20'/></svg>") no-repeat 18px center}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;z-index:4;padding:10px 0;background:linear-gradient(180deg,var(--bg) 75%,transparent)}
+  .tab{background:var(--card);border:1px solid var(--line);color:#d4d4dc;padding:8px 16px;border-radius:30px;font-size:13.5px;font-weight:700;box-shadow:none}
+  .tab:hover{border-color:var(--red);transform:none;box-shadow:none}
+  .tab.on{background:linear-gradient(135deg,var(--red),#c01024);border-color:var(--red);color:#fff}
+  .tab small{opacity:.7;margin-left:5px}
+  .pop+.pop{margin-top:42px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .seg{margin-top:54px;background:linear-gradient(180deg,var(--card),#101014);
+    border:1px solid var(--line);border-radius:18px;padding:22px}
+  .seg h3{margin:0;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .seg h4{margin:6px 0 0;font-size:19px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  select{padding:11px 13px;border-radius:11px;background:#0e0e12;color:var(--text);
+    border:1px solid var(--line);font-size:15px;font-family:inherit}
+  select:focus{outline:none;border-color:var(--red)}
+  button{background:linear-gradient(135deg,var(--red),#c01024);color:#fff;border:0;padding:11px 20px;
+    border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit}
+  button:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px var(--red2)}
+  .hint{color:var(--mut2);font-size:13px;margin:14px 0 0}
+  .foot{text-align:center;color:var(--mut2);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="images/logo.png" alt="Detailing Devils">
+    <div class="studio">Prime Studio &middot; Pune, Wakad</div>
+    <h1 class="vh">Detailing Devils</h1>
+    <div class="kicker">Car Price Finder</div>
+    <p class="sub">Search any car &rarr; see PPF, ceramic &amp; graphene coating and service prices in one tap</p>
+    <div class="stats"><div><b id="stCars">0</b><span>Cars</span></div><div><b>2</b><span>PPF grades</span></div><div><b>4</b><span>Coatings</span></div><div><b>13</b><span>Services</span></div></div>
+  </header>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="e.g. Swift, Creta, Nexon, BMW 3 Series…" autocomplete="off" autofocus>
+    <div class="sugg" id="sugg"></div>
+  </div>
+  <div class="pop"><h3>Popular cars</h3><div class="pgrid" id="pgrid"></div></div>
+
+  <div class="pop"><h3>Browse all cars</h3>
+    <div class="tabs" id="tabs"></div><div class="pgrid" id="agrid"></div></div>
+
+  <div class="seg">
+    <h3>Not listed</h3>
+    <h4>Car not in the list?</h4>
+    <div class="row">
+      <select id="cPpf"></select>
+      <select id="cCoat"></select>
+      <button id="cGo">Show full details</button>
+    </div>
+    <p class="hint">Pick the PPF and coating segment by hand and we'll open the same detail page.</p>
+  </div>
+
+  <div class="foot">+91 9555 695 695 &middot; www.detailingdevils.com</div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/* ---------- search (substring + alias + fuzzy typo tolerance) ---------- */
+function lev(a, b){
+  const m=a.length,n=b.length; if(Math.abs(m-n)>3) return 9;
+  let p=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+  return p[n];
+}
+function score(car, q){
+  const nq = norm(q); if(!nq) return 0;
+  const names = [car[0], ...car[3]].map(norm);
+  let best = 0;
+  for(const n of names){
+    if(n === nq) best = Math.max(best, 100);
+    else if(n.startsWith(nq)) best = Math.max(best, 80);
+    else if(n.includes(nq)) best = Math.max(best, 60);
+    else if(nq.length>=4){
+      const d = lev(nq, n.slice(0, nq.length + 1)); const d2 = lev(nq, n);
+      if(Math.min(d,d2) <= (nq.length>6?2:1)) best = Math.max(best, 30);
+    }
+  }
+  return best;
+}
+function find(q){
+  return CARS.map(c => [score(c,q), c]).filter(x => x[0] > 0).sort((a,b) => b[0]-a[0]).map(x => x[1]);
+}
+
+
+/* ---------- car photos (images/<slug>.jpg|png|webp) ---------- */
+const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const NOPIC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190"><rect width="300" height="190" fill="#1a1a21"/><path d="M50 125q2-26 18-32l30-26q9-7 22-7h66q14 0 24 8l36 30 40 8q18 3 20 20v10q0 8-8 8H58q-8 0-8-8z" fill="#34343f"/><circle cx="102" cy="136" r="19" fill="#0b0b0f"/><circle cx="224" cy="136" r="19" fill="#0b0b0f"/></svg>');
+function photo(img, name){
+  const q = (typeof CAR_IMAGES !== "undefined" && CAR_IMAGES[name] ? [CAR_IMAGES[name]] : []).concat(["jpg","png","webp"].map(e => "images/" + slug(name) + "." + e));
+  let i = 0; img.onerror = () => { if(i < q.length) img.src = q[i++]; else { img.onerror = null; img.src = NOPIC; } };
+  img.onerror();
+}
+function wirePhotos(root){ root.querySelectorAll("img[data-car]").forEach(im => photo(im, im.dataset.car)); }
+
+/* ---------- open the detail page ---------- */
+function open_(c){ location.href = "car.html?car=" + encodeURIComponent(c[0]); }
+
+const inp = $("#q"), sg = $("#sugg");
+let hits = [], idx = -1;
+function renderSugg(){
+  hits = find(inp.value).slice(0, 8); idx = -1;
+  if(!inp.value.trim()){ sg.style.display="none"; return; }
+  sg.innerHTML = hits.length
+    ? hits.map((c,i) => `<div data-i="${i}"><span class="l"><img data-car="${c[0]}" alt="">${c[0]}</span><small>${PPF_SEGMENTS[c[1]].name}</small></div>`).join("")
+    : `<div style="cursor:default;color:var(--mut)">No match – use "Car not in the list?" below</div>`;
+  sg.style.display = "block"; wirePhotos(sg);
+}
+inp.addEventListener("input", renderSugg);
+inp.addEventListener("keydown", e => {
+  const items = [...sg.querySelectorAll("div[data-i]")];
+  if(e.key==="ArrowDown"){ idx=Math.min(idx+1,items.length-1); e.preventDefault(); }
+  else if(e.key==="ArrowUp"){ idx=Math.max(idx-1,0); e.preventDefault(); }
+  else if(e.key==="Enter"){ const c = hits[idx<0?0:idx]; if(c) open_(c); return; }
+  items.forEach((el,i)=>el.classList.toggle("on", i===idx));
+});
+sg.addEventListener("click", e => { const d = e.target.closest("[data-i]"); if(d) open_(hits[+d.dataset.i]); });
+document.addEventListener("click", e => { if(!e.target.closest(".search")) sg.style.display="none"; });
+
+/* ---------- popular cars + manual segment picker ---------- */
+const POP = ["Maruti Swift","Maruti Dzire","Honda City","Tata Nexon","Hyundai Creta","Mahindra XUV700","Toyota Fortuner","BMW 3 Series"];
+$("#pgrid").innerHTML = POP.map(n => CARS.find(c => c[0] === n)).filter(Boolean).map(c =>
+  `<button class="pc" data-n="${c[0]}"><div class="ph"><img class="bg" data-car="${c[0]}" alt=""><img class="fg" data-car="${c[0]}" alt="${c[0]}"></div><div class="cap"><div><b>${c[0]}</b><br><small>${PPF_SEGMENTS[c[1]].name}</small></div><i>→</i></div></button>`).join("");
+wirePhotos($("#pgrid"));
+$("#pgrid").addEventListener("click", e => { const b = e.target.closest(".pc"); if(b) open_(CARS.find(c => c[0] === b.dataset.n)); });
+
+/* ---------- browse all cars with category tabs ---------- */
+function groupOf(c){
+  if(c[1] === "luxury") return "Luxury";
+  if(c[2] === "hatchback") return "Hatchback";
+  if(c[2] === "sedan" || c[2] === "lux-sedan") return "Sedan";
+  return "SUV";
+}
+$("#stCars").textContent = CARS.length;
+const GROUPS = ["All","Hatchback","Sedan","SUV","Luxury"];
+let tab = "All";
+function cardHtml(c, i){
+  return `<button class="pc" data-n="${c[0]}" style="animation-delay:${Math.min(i,12)*35}ms"><div class="ph"><img class="bg" data-car="${c[0]}" alt=""><img class="fg" data-car="${c[0]}" alt="${c[0]}"></div><div class="cap"><div><b>${c[0]}</b><br><small>${PPF_SEGMENTS[c[1]].name}</small></div><i>&rarr;</i></div></button>`;
+}
+function drawAll(){
+  $("#tabs").innerHTML = GROUPS.map(g => `<button class="tab ${g === tab ? "on" : ""}" data-t="${g}">${g}<small>${g === "All" ? CARS.length : CARS.filter(c => groupOf(c) === g).length}</small></button>`).join("");
+  const list = CARS.filter(c => tab === "All" || groupOf(c) === tab);
+  $("#agrid").innerHTML = list.map(cardHtml).join(""); wirePhotos($("#agrid"));
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(b){ tab = b.dataset.t; drawAll(); } });
+$("#agrid").addEventListener("click", e => { const b = e.target.closest(".pc"); if(b) open_(CARS.find(c => c[0] === b.dataset.n)); });
+drawAll();
+$("#cPpf").innerHTML  = Object.entries(PPF_SEGMENTS).map(([k,v]) => `<option value="${k}">PPF: ${v.name}</option>`).join("");
+$("#cCoat").innerHTML = Object.entries(COATING_SEGMENTS).map(([k,v]) => `<option value="${k}">Coating: ${v.name}</option>`).join("");
+$("#cGo").onclick = () => {
+  const name = inp.value.trim() || "Custom car";
+  location.href = "car.html?ppf=" + encodeURIComponent($("#cPpf").value)
+    + "&coat=" + encodeURIComponent($("#cCoat").value)
+    + "&name=" + encodeURIComponent(name);
+};
+</script>
+</body>
+</html>

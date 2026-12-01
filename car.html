@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detailing Devils – Car Details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.webp">
+<style>
+  :root{
+    --bg:#08080a; --card:#141418; --card2:#1c1c22; --card3:#232329;
+    --line:#2a2a33; --line2:#36363f;
+    --text:#f4f4f6; --mut:#9a9aa6; --mut2:#6f6f7b;
+    --red:#e11d2e; --red2:#ff3b4a; --red3:#ff6b76;
+    --gold:#f0b429; --ok:#22c55e;
+    --r:18px; --sh:0 18px 40px -22px #000c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.55 ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(900px 420px at 15% -150px,#54101a66,transparent),
+               radial-gradient(700px 400px at 95% 10%,#1b1030aa,transparent)}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 18px 120px}
+  a{color:var(--red2);text-decoration:none}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 14px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--mut);
+    background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:30px;transition:.18s}
+  .back:hover{color:var(--text);border-color:var(--red);transform:translateX(-2px)}
+  .brand{font-weight:800;letter-spacing:1.2px;font-size:15px} .brand span{color:var(--red2)}
+
+  /* ---------- hero: bright photo panel + info ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:26px;overflow:hidden;
+    border:1px solid var(--line2);background:linear-gradient(135deg,#17111a,#0e0e13);box-shadow:var(--sh),0 0 0 1px #ffffff08 inset}
+  .media{position:relative;min-height:300px;aspect-ratio:16/10;overflow:hidden;background:#0c0c10}
+  .media .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;
+    filter:blur(28px) saturate(1.3) brightness(.55);transform:scale(1.1)}
+  .media .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+    filter:drop-shadow(0 18px 30px #000a);transition:transform .6s ease}
+  .hero:hover .fg{transform:scale(1.03)}
+  .shot{position:absolute;left:12px;bottom:12px;font-size:11px;color:#ffffffbb;background:#0008;
+    border:1px solid #ffffff22;padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+  .herotext{padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+    background:radial-gradient(420px 260px at 100% 0,#e11d2e22,transparent)}
+  .eyebrow{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .herotext h1{margin:6px 0 0;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.6px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{background:#e11d2e26;color:var(--red3);border:1px solid #e11d2e66;padding:6px 13px;
+    border-radius:30px;font-size:12.5px;font-weight:600}
+  .tag.n{background:#ffffff12;color:#d8d8e0;border-color:#ffffff22}
+  .herostats{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .herostats div{flex:1;min-width:92px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:10px 12px}
+  .herostats b{display:block;font-size:22px;letter-spacing:-.5px}
+  .herostats span{font-size:11px;color:var(--mut);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  @media (max-width:760px){.hero{grid-template-columns:1fr}.media{min-height:0}.herotext{padding:22px 20px}}
+
+  .warn{background:linear-gradient(90deg,#f59e0b1f,#f59e0b0a);border:1px solid #f59e0b55;
+    border-left:4px solid var(--gold);color:#fcd34d;padding:13px 16px;border-radius:0 12px 12px 0;font-size:14px;margin:16px 0}
+
+
+
+  /* ---------- quick pick ---------- */
+  .quick{margin:20px 0 0;background:linear-gradient(180deg,var(--card),#101014);border:1px solid var(--line);
+    border-radius:22px;padding:20px;box-shadow:var(--sh)}
+  .quick h2{margin:0 0 4px;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .quick p{margin:0 0 14px;color:var(--mut);font-size:14px}
+  .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .qt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);
+    border-radius:16px;padding:16px 18px;transition:.18s;display:block;position:relative}
+  .qt:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .qt.on{border-color:var(--red);background:linear-gradient(180deg,#2a1219,#1a0f13);box-shadow:0 14px 30px -18px var(--red)}
+  .qt .yr{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .qt .yr small{font-size:14px;font-weight:700;color:var(--mut);letter-spacing:0;margin-left:5px}
+  .qt .nm{margin-top:6px;font-size:13px;color:var(--mut)}
+  .qt .pp{margin-top:10px;font-size:22px;font-weight:800}
+  .qt .pp.ask{font-size:14px;color:var(--mut);font-weight:600}
+  .qt .chk{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);
+    display:grid;place-items:center;font-size:12px;color:transparent}
+  .qt.on .chk{background:var(--red);border-color:var(--red);color:#fff}
+  .qt.rec:after{content:"POPULAR";position:absolute;top:-9px;left:16px;background:linear-gradient(90deg,var(--red),var(--red2));
+    font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:30px}
+  .qlab{margin:18px 0 9px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut2);font-weight:800}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+  .ct{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card2);border:1px solid var(--line);
+    border-radius:12px;padding:10px 13px;color:var(--text);transition:.18s}
+  .ct:hover{border-color:var(--red);background:var(--card3);transform:translateY(-2px)}
+  .ct b{display:block;font-size:13px}.ct span{font-size:12px;color:var(--mut)}
+  .ct em{display:block;font-style:normal;font-weight:800;font-size:16px;margin-top:3px}
+  .ct.sv{padding:9px 13px}.ct.sv em{font-size:14px}.ct em.ask{font-size:12px;font-weight:600;color:var(--mut)}
+  .showall{margin-top:12px}
+  .flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,100%{box-shadow:var(--sh)}25%{box-shadow:0 0 0 3px var(--red2),0 0 40px -4px var(--red)}}
+
+
+  /* ---------- logo, motion, polish ---------- */
+  .brand img{height:42px;width:auto;display:block;filter:drop-shadow(0 4px 16px #ff1a2e55);transition:.25s}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .brand small{font:700 11px/1.2 Fredoka,'Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ff1a1a;white-space:nowrap}
+  .brand:hover img{transform:scale(1.05) rotate(-1deg);filter:drop-shadow(0 6px 22px #ff1a2eaa)}
+  .topbar{position:relative;z-index:2}
+  body:after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;opacity:.55;
+    background:conic-gradient(from 0deg at 70% 20%,#e11d2e22,transparent 25%,#6d28d922 50%,transparent 75%,#e11d2e22);
+    filter:blur(80px);animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero,.quick,.svc,.sechead{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .quick{animation-delay:.08s}
+  .hero{position:relative}
+  .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:26px;
+    background:linear-gradient(115deg,transparent 40%,#ffffff12 50%,transparent 60%);background-size:250% 100%;
+    animation:shine 5s ease-in-out infinite}
+  @keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+  .svc.sel{box-shadow:0 0 0 1px var(--red),0 24px 50px -24px var(--red)}
+  .jump a.act2{background:linear-gradient(135deg,var(--red),#c01024);border-color:var(--red);color:#fff}
+  .sechead h2:before{content:"";display:inline-block;width:26px;height:2px;background:var(--red2);vertical-align:middle;margin-right:10px}
+  .totop{position:fixed;right:16px;bottom:92px;z-index:15;width:44px;height:44px;border-radius:50%;padding:0;
+    background:#141418e6;border:1px solid var(--line2);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.25s;font-size:18px}
+  .totop.show{opacity:1;pointer-events:auto}
+  .foot img{height:30px;opacity:.9}
+  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+  /* ---------- jump nav ---------- */
+  .jump{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 4px;position:sticky;top:0;z-index:6;
+    padding:10px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+  .jump a{background:var(--card);border:1px solid var(--line);color:#d4d4dc;padding:8px 15px;
+    border-radius:30px;font-size:13px;font-weight:600;transition:.18s}
+  .jump a:hover{border-color:var(--red);color:#fff;background:var(--card2)}
+
+  /* ---------- sections ---------- */
+  .sechead{margin:40px 0 16px;scroll-margin-top:68px}
+  .sechead h2{margin:0;font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .sechead h3{margin:5px 0 0;font-size:26px;letter-spacing:-.3px}
+  .sechead p{margin:9px 0 0;color:var(--mut);font-size:14.5px;max-width:720px}
+
+  /* ---------- service card ---------- */
+  .svc{scroll-margin-top:70px;background:linear-gradient(180deg,var(--card),#111116);border:1px solid var(--line);
+    border-radius:var(--r);padding:22px;margin-bottom:16px;position:relative;transition:.2s;box-shadow:var(--sh)}
+  .svc:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .svc.sel{border-color:var(--red);background:linear-gradient(180deg,#1f1116,#140d10)}
+  .svc.sel:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;
+    background:linear-gradient(180deg,var(--red2),var(--red));border-radius:0 3px 3px 0}
+  .ribbon{position:absolute;top:-11px;left:22px;background:linear-gradient(90deg,var(--red),var(--red2));
+    font-size:10.5px;font-weight:800;letter-spacing:1px;padding:4px 11px;border-radius:30px;box-shadow:0 6px 16px -6px var(--red)}
+
+  .svchead{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  .svchead h4{margin:0;font-size:21px;letter-spacing:-.2px}
+  .ty{color:var(--mut2);font-size:12px;margin-top:4px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  .lead{margin:12px 0 0;color:#c9c9d2;font-size:15px;max-width:640px}
+
+  /* ---------- price + edit ---------- */
+  .pricebox{text-align:right;min-width:190px}
+  .big{font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-1px;
+    background:linear-gradient(180deg,#fff,#c9c9d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .big.ask{font-size:17px;font-weight:700;letter-spacing:0;background:none;color:var(--mut)}
+  .plab{color:var(--mut2);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-top:5px}
+  .lnk{background:none;border:0;color:var(--red3);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 2px}
+  .lnk:hover{text-decoration:underline} .lnk.m{color:var(--mut)}
+  .editrow{display:flex;gap:7px;justify-content:flex-end;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .editrow input{width:130px;padding:9px 11px;font-size:16px;font-weight:700;text-align:right;
+    border-radius:10px;border:1.5px solid var(--red);background:#0e0e12;color:var(--text);outline:none}
+  .editrow .rupee{color:var(--mut);font-weight:700}
+
+  /* ---------- specs + lists ---------- */
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:20px}
+  .spec{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;transition:.18s}
+  .spec:hover{background:var(--card3);border-color:var(--line2)}
+  .spec b{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut2);font-weight:800;margin-bottom:3px}
+  .spec span{font-size:14.5px;font-weight:600}
+
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px;margin-top:22px}
+  .block h5{margin:0 0 10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut2);font-weight:800}
+  .block ul{margin:0;padding:0;list-style:none}
+  .block li{font-size:14.5px;margin-bottom:7px;padding-left:22px;position:relative;color:#d2d2db}
+  .block li:before{content:"";position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:2px;
+    background:linear-gradient(135deg,var(--red2),var(--red))}
+  .pills{display:flex;flex-wrap:wrap;gap:7px}
+  .pills span{font-size:12.5px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:5px 11px;color:#cfcfd8}
+  .note{margin-top:16px;font-size:13.5px;color:#fcd34d;background:#f59e0b12;border-left:3px solid #f59e0b77;
+    padding:10px 14px;border-radius:0 10px 10px 0}
+
+  .act{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  button{background:linear-gradient(135deg,var(--red),#c01024);color:#fff;border:0;padding:11px 20px;
+    border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit}
+  button:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px var(--red2)}
+  button.sec{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  button.sec:hover{border-color:var(--line2);box-shadow:none}
+  button.off{background:#e11d2e1a;border:1px solid var(--red);color:var(--red3)}
+  button[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+  .hint{color:var(--mut2);font-size:13px}
+
+  /* ---------- sticky total bar ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#0c0c10f2;backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:12px 18px;z-index:20;box-shadow:0 -14px 34px -20px #000}
+  .bar .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .tot b{font-size:23px;letter-spacing:-.5px} .tot small{color:var(--mut);display:block;font-size:12.5px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+
+  .foot{color:var(--mut2);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px;
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  #quote{display:none}
+
+  /* ---------- readable dark cards: bright text, soft surfaces ---------- */
+  :root{--mut:#b9b9c6;--mut2:#9494a3}
+  .svc{background:linear-gradient(180deg,#1a1a21,#15151b);border:1px solid #30303b;color:#f3f3f7}
+  .svc:hover{border-color:#44445280}
+  .svc.sel{background:linear-gradient(180deg,#2a1218,#1a1014);border-color:var(--red)}
+  .svc h4{color:#fff}
+  .svc .ty{color:#ff8a94}
+  .svc .lead{color:#dcdce4}
+  .svc .big{background:none;-webkit-text-fill-color:#fff;color:#fff}
+  .svc .big.ask{-webkit-text-fill-color:#b9b9c6;color:#b9b9c6}
+  .svc .plab{color:#9d9dab}
+  .svc .lnk{color:#ff7e8a}.svc .lnk.m{color:#b9b9c6}
+  .svc .spec{background:#22222b;border:1px solid #33333f}
+  .svc .spec:hover{background:#292933;border-color:#44444f}
+  .svc .spec b{color:#a3a3b2}.svc .spec span{color:#f6f6fa}
+  .svc .block h5{color:#a3a3b2}
+  .svc .block li{color:#e8e8ee}
+  .svc .pills span{background:#262630;border:1px solid #37374300;color:#ececf2}
+  .svc .note{background:#f0b4291a;border-left:3px solid #f0b429;color:#ffe29a}
+  .svc .act{border-top:1px solid #30303b}
+  .svc button.sec{background:#262630;border:1px solid #3a3a46;color:#e8e8ee}
+  .svc button.off{background:#e11d2e22;border:1px solid var(--red);color:#ffb3ba}
+  .svc .hint{color:#a3a3b2}
+  .qt .nm,.ct span{color:#b9b9c6}
+  .hero .tag.n,.herostats span{color:#c9c9d4}
+
+  @media (max-width:620px){
+    .pricebox{text-align:left;min-width:0} .editrow{justify-content:flex-start}
+    .big{font-size:27px} .herotext{padding:20px 18px}
+  }
+  @media print{
+    body{background:#fff;color:#000} body:before{display:none}
+    .quick,.totop,.topbar,.jump,.bar,.act,.warn,.shot,button{display:none!important}
+    .hero{display:block;border:0;box-shadow:none;background:#fff}
+    .media{min-height:0;aspect-ratio:auto;height:170px;background:#fff}.media .bg,.herostats{display:none}
+    .media .fg{position:static;height:170px}
+    .herotext{padding:10px 0;background:none} .herotext h1{color:#000}
+    .tag{background:#fff;color:#000;border-color:#999}
+    .svc{background:#fff;border:1px solid #999;color:#000;break-inside:avoid;box-shadow:none}
+    .svc:not(.sel){display:none}
+    .big{background:none;color:#000;-webkit-text-fill-color:#000}
+    .spec,.pills span{background:#fff;border-color:#bbb;color:#000}
+    .sechead h3,.block li{color:#000} .lead,.spec b,.block h5{color:#333}
+    #quote{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">&larr; Search another car</a>
+    <a class="brand" href="index.html" aria-label="Detailing Devils home"><img src="images/logo.png" alt="Detailing Devils"><small>Prime Studio &middot; Pune, Wakad</small></a>
+  </div>
+
+  <div id="page"></div>
+
+  <div class="foot">
+    <div>All prices in INR.</div>
+    <div style="display:flex;align-items:center;gap:14px"><img src="images/logo.png" alt="Detailing Devils"><span>+91 9555 695 695 &middot; www.detailingdevils.com</span></div>
+  </div>
+  <button class="totop" id="totop" aria-label="Back to top">&uarr;</button>
+  <div id="quote"></div>
+</div>
+
+<div class="bar" id="bar" style="display:none"><div class="in">
+  <div class="tot"><b id="tAmt">₹0</b><small id="tSub"></small></div>
+  <div class="btns">
+    <button class="sec" id="bClear">Clear</button>
+    <button class="sec" id="bPrint">Print / PDF</button>
+    <button id="bWa">WhatsApp quote</button>
+  </div>
+</div></div>
+
+<script src="data.js"></script>
+<script src="details.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + Number(Math.round(n)).toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+let cur = null;            // {name, ppf, coat, unsure}
+let items = [];            // every rendered service: {key, scope, name, price, ...}
+const sel = new Set();     // selected keys
+let editing = null;        // key currently being edited
+let ppfPick = "both";      // "both" | "lite" | "pro"  (which PPF warranty to show)
+
+/* ---------- custom prices (saved in this browser) ---------- */
+const STORE = "dd_price_overrides";
+let OV = {};
+try { OV = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e) { OV = {}; }
+function saveOV(){ try { localStorage.setItem(STORE, JSON.stringify(OV)); } catch(e) {} }
+
+/* ---------- car photo ---------- */
+const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2a1018"/><stop offset="55%" stop-color="#16121c"/><stop offset="1" stop-color="#0d0d12"/>
+      </linearGradient>
+      <linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a4a58"/><stop offset="1" stop-color="#23232c"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="500" fill="url(#g)"/>
+    <ellipse cx="600" cy="400" rx="430" ry="38" fill="#000" opacity=".45"/>
+    <path d="M190 360 q6-78 52-94 l92-74 q26-20 62-20h198 q40 0 70 24l108 86 118 22 q52 10 58 56 l4 32 q2 22-22 22H212 q-24 0-24-22z" fill="url(#c)"/>
+    <path d="M372 206 l74-58 q14-11 32-11h88v76z" fill="#11111a" opacity=".85"/>
+    <path d="M590 213v-76h84 q22 0 38 13l78 63z" fill="#11111a" opacity=".85"/>
+    <circle cx="368" cy="392" r="62" fill="#0a0a0e"/><circle cx="368" cy="392" r="30" fill="#3a3a46"/>
+    <circle cx="880" cy="392" r="62" fill="#0a0a0e"/><circle cx="880" cy="392" r="30" fill="#3a3a46"/>
+    <rect x="952" y="300" width="60" height="22" rx="11" fill="#e11d2e" opacity=".9"/>
+    <text x="600" y="470" font-family="system-ui,sans-serif" font-size="19" fill="#6f6f7b"
+      text-anchor="middle" letter-spacing="3">ADD A PHOTO TO THE images/ FOLDER</text>
+  </svg>`);
+
+function imageCandidates(name){
+  const out = [];
+  if(typeof CAR_IMAGES !== "undefined" && CAR_IMAGES[name]) out.push(CAR_IMAGES[name]);
+  const s = slug(name);
+  out.push("images/" + s + ".jpg", "images/" + s + ".png", "images/" + s + ".webp");
+  return out;
+}
+/* try each candidate in turn, fall back to the built-in illustration.
+   The winner is remembered so later re-renders don't hunt for it again. */
+let heroSrc = null, heroIsFallback = false;
+function loadHero(img, name){
+  const bg = $("#herobg"); const sync = () => { if(bg) bg.src = img.src; };
+  const badge = on => { const b = $("#shot"); if(b) b.style.display = on ? "block" : "none"; };
+  if(heroSrc){ img.src = heroSrc; sync(); badge(heroIsFallback); return; }
+  const q = imageCandidates(name);
+  let i = 0;
+  const next = () => {
+    if(i >= q.length){
+      img.onerror = null; heroSrc = FALLBACK; heroIsFallback = true;
+      img.src = FALLBACK; sync(); badge(true); return;
+    }
+    img.src = q[i++];
+  };
+  img.onerror = next;
+  img.onload = () => { if(img.src !== FALLBACK){ heroSrc = img.src; heroIsFallback = false; sync(); badge(false); } };
+  next();
+}
+
+/* ---------- which car? read it off the URL ---------- */
+const P = new URLSearchParams(location.search);
+(function route(){
+  const want = P.get("car");
+  if(want){
+    const hit = CARS.find(c => norm(c[0]) === norm(want)) ||
+                CARS.find(c => [c[0], ...c[3]].some(n => norm(n) === norm(want)));
+    if(hit){ cur = { name:hit[0], ppf:hit[1], coat:hit[2], unsure:hit[4] === "?" }; return; }
+  }
+  const ppf = P.get("ppf"), coat = P.get("coat");
+  if(PPF_SEGMENTS[ppf] && COATING_SEGMENTS[coat])
+    cur = { name: P.get("name") || "Custom car", ppf, coat, unsure:false, custom:true };
+})();
+
+/* boot() is defined here but called at the very bottom of this script –
+   render() reaches for helpers declared further down, so everything has to
+   exist before the first paint. */
+function boot(){
+  if(!cur){
+    $("#page").innerHTML = `<div class="sechead"><h2>Not found</h2><h3>We couldn't match that car</h3>
+      <p>"${esc(P.get("car") || "")}" isn't in the car list. Go back and search again, or use
+      <b>"Car not in the list?"</b> to pick the segments by hand.</p></div>
+      <div class="act" style="border:0"><a href="index.html"><button>Back to search</button></a></div>`;
+    return;
+  }
+  document.title = cur.name + " – Detailing Devils";
+  build();
+  render();
+}
+
+/* ---------- build the service list (prices + copy, no HTML) ---------- */
+function basePriceOf(s){
+  if(s.price == null) return null;
+  if(typeof s.price === "number") return s.price;
+  return s.price[cur.ppf] ?? null;
+}
+function build(){
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  items = [];
+
+  ["lite", "pro"].forEach(k => {
+    const p = PPF_PRODUCTS[k], d = PPF_DETAILS[k] || {};
+    items.push({
+      group:"ppf", key:"ppf-" + k, scope:`ppf:${cur.ppf}:${k}`,
+      name:p.name, type:"Paint Protection Film · " + (d.finish || "Gloss"),
+      base:ppfSeg[k], lead:d.tagline, top:k === "pro",
+      specs:[["Warranty", p.warranty], ["Thickness", p.thickness], ["Finish", d.finish],
+             ["Film type", d.film], ["Self-healing", d.selfHeal], ["Turnaround", d.turnaround],
+             ["Segment", ppfSeg.name]],
+      includes:d.includes, covers:d.covers, notes:d.notes
+    });
+  });
+
+  COATING_PACKAGES.forEach((p, i) => {
+    const d = COATING_DETAILS[p.name] || {};
+    items.push({
+      group:"coat", key:"coat-" + i, scope:`coat:${cur.coat}:${i}`,
+      name:p.name, type:p.type, base:coatSeg.prices[i], lead:d.tagline, top:!!p.top,
+      specs:[["Warranty", p.warranty], ["Hardness", d.hardness], ["Layers", d.layers],
+             ["Turnaround", d.turnaround], ["Segment", coatSeg.name]],
+      includes:d.includes, covers:p.covers, benefits:d.benefits, aftercare:d.aftercare,
+      notes:["Glass, wheel and tyre coatings last 3–9 months – re-application is recommended and charged separately."]
+    });
+  });
+
+  OTHER_SERVICES.forEach((s, i) => {
+    const d = SERVICE_DETAILS[s.name] || {};
+    items.push({
+      group:"other", key:"svc-" + i, scope:`svc:${i}`,
+      name:s.name, type:"Studio Service", base:basePriceOf(s), lead:d.tagline,
+      specs:[["Duration", d.duration], ["Warranty / durability", d.warranty]],
+      includes:d.includes
+    });
+  });
+}
+const priceOf = o => (o.scope in OV ? OV[o.scope] : o.base);
+
+/* ---------- html bits ---------- */
+function list(a){ return `<ul>${a.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`; }
+function pills(a){ return `<div class="pills">${a.map(i => `<span>${esc(i)}</span>`).join("")}</div>`; }
+function specs(p){
+  const rows = p.filter(x => x[1] && x[1] !== "-" && x[1] !== "—");
+  return rows.length ? `<div class="specs">${rows.map(x =>
+    `<div class="spec"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : "";
+}
+function priceBox(o){
+  const p = priceOf(o);
+  if(editing === o.key){
+    return `<div class="pricebox"><div class="plab">Set the price</div>
+      <div class="editrow"><span class="rupee">₹</span>
+        <input type="number" min="0" step="500" value="${p ?? ""}" data-in="${o.key}" placeholder="0">
+      </div>
+      <div class="editrow">
+        <button class="sec" data-cancel="${o.key}">Cancel</button>
+        <button data-save="${o.key}">Save price</button>
+      </div></div>`;
+  }
+  return `<div class="pricebox">
+    ${p == null ? `<div class="big ask">Price on request</div>`
+                : `<div class="big">${inr(p)}</div>`}
+    <div class="plab">${p == null ? "Not in the price list" : "Price"}</div>
+    <div class="editrow">
+      <button class="lnk" data-edit="${o.key}">${p == null ? "Set a price" : "Edit price"}</button>
+    </div></div>`;
+}
+function svcHtml(o){
+  const p = priceOf(o), on = sel.has(o.key);
+  return `<section class="svc ${on ? "sel" : ""}" id="s-${o.key}" data-key="${o.key}">
+    ${o.top ? `<span class="ribbon">TOP PICK</span>` : ""}
+    <div class="svchead">
+      <div><h4>${esc(o.name)}</h4><div class="ty">${esc(o.type)}</div></div>
+      ${priceBox(o)}
+    </div>
+    ${o.lead ? `<p class="lead">${esc(o.lead)}</p>` : ""}
+    ${specs(o.specs)}
+    <div class="cols">
+      ${o.includes ? `<div class="block"><h5>What's included</h5>${list(o.includes)}</div>` : ""}
+      ${o.covers   ? `<div class="block"><h5>Panels / areas covered</h5>${pills(o.covers)}</div>` : ""}
+      ${o.benefits ? `<div class="block"><h5>What you get</h5>${pills(o.benefits)}</div>` : ""}
+    </div>
+    ${(o.notes || []).map(n => `<div class="note">${esc(n)}</div>`).join("")}
+    ${o.aftercare ? `<div class="note">Aftercare: ${esc(o.aftercare)}</div>` : ""}
+    <div class="act">
+      ${p == null
+        ? `<button class="sec" disabled>No price yet</button><span class="hint">Set a price above to add it to a quote.</span>`
+        : `<button class="${on ? "off" : ""}" data-add="${o.key}">${on ? "✓ Added to quote – remove" : "+ Add to quote"}</button>`}
+    </div>
+  </section>`;
+}
+
+
+function tilePrice(o){ const p = priceOf(o); return p == null ? `<div class="pp ask">Price on request</div>` : `<div class="pp">${inr(p)}</div>`; }
+function quickHtml(){
+  const L = items.find(i => i.key === "ppf-lite"), R = items.find(i => i.key === "ppf-pro");
+  const tile = (k, o, yr, rec) => `<button class="qt ${ppfPick === k ? "on" : ""} ${rec ? "rec" : ""}" data-pick="${k}">
+      <span class="chk">✓</span><div class="yr">${yr}<small>year warranty</small></div>
+      <div class="nm">${esc(o.name)} · ${esc(PPF_PRODUCTS[k].thickness)}</div>${tilePrice(o)}</button>`;
+  const coats = items.filter(i => i.group === "coat").map(o => { const p = priceOf(o);
+    return `<button class="ct" data-go="${o.key}"><b>${esc(o.name)}</b><span>${esc(COATING_PACKAGES[+o.key.split("-")[1]].warranty)} warranty</span><em>${p == null ? "–" : inr(p)}</em></button>`; }).join("");
+  const svcs = items.filter(i => i.group === "other").map(o => { const p = priceOf(o);
+    return `<button class="ct sv" data-go="${o.key}"><b>${esc(o.name)}</b><em class="${p == null ? "ask" : ""}">${p == null ? "On request" : inr(p)}</em></button>`; }).join("");
+  return `<div class="quick">
+    <h2>Quick pick</h2><p>Everything available for this car – tap any option to jump straight to its details.</p>
+    <div class="qlab">Paint protection film</div>
+    <div class="qgrid">${tile("lite", L, "5", false)}${tile("pro", R, "8", true)}</div>
+    ${ppfPick !== "both" ? `<button class="lnk m showall" data-pick="both">Show both PPF options</button>` : ""}
+    <div class="qlab">Ceramic &amp; graphene coatings</div><div class="cgrid">${coats}</div>
+    <div class="qlab">Studio services</div><div class="cgrid">${svcs}</div>
+  </div>`;
+}
+function goTo(key){
+  const el = document.getElementById("s-" + key); if(!el) return;
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+/* ---------- page ---------- */
+function render(){
+  const keep = window.scrollY;
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const g = n => items.filter(i => i.group === n && (n !== "ppf" || ppfPick === "both" || i.key === "ppf-" + ppfPick)).map(svcHtml).join("");
+
+  $("#page").innerHTML = `
+    <div class="hero">
+      <div class="media">
+        <img class="bg" id="herobg" alt="">
+        <img class="fg" id="heroimg" alt="${esc(cur.name)}">
+        <span class="shot" id="shot" style="display:none">Illustration – no photo yet</span>
+      </div>
+      <div class="herotext">
+        <div class="eyebrow">Price &amp; service details</div>
+        <h1>${esc(cur.name)}</h1>
+        <div class="tags">
+          <span class="tag">PPF · ${esc(ppfSeg.name)}</span>
+          <span class="tag">Coating · ${esc(coatSeg.name)}</span>
+        </div>
+        <div class="herostats">
+          <div><b>2</b><span>PPF grades</span></div>
+          <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
+          <div><b>${OTHER_SERVICES.length}</b><span>Services</span></div>
+        </div>
+      </div>
+    </div>
+
+    ${quickHtml()}
+
+    ${cur.unsure ? `<div class="warn"><b>Segment assigned by us.</b> This car isn't named in the Dragon PPF / Coatings
+      price lists. Confirm the segment with the Studio Manager before quoting.</div>` : ""}
+    ${cur.custom ? `<div class="warn"><b>Manual segment selection.</b> Prices below come from the segments you picked,
+      not from a car record.</div>` : ""}
+
+    <div class="jump">
+      <a href="#ppf">Paint Protection Film</a>
+      <a href="#coat">Ceramic &amp; Graphene</a>
+      <a href="#other">Wash, Interior &amp; Other</a>
+    </div>
+
+    <div class="sechead" id="ppf"><h2>01 — Paint Protection</h2><h3>Dragon PPF · Full Body</h3>
+      <p>Full-body paint protection film in Sheen (Gloss) finish, priced for the <b>${esc(ppfSeg.name)}</b>
+      segment. Two film grades – the difference is thickness and warranty length.</p></div>
+    ${g("ppf")}
+
+    <div class="sechead" id="coat"><h2>02 — Coatings</h2><h3>Ceramic &amp; Graphene</h3>
+      <p>Priced for the <b>${esc(coatSeg.name)}</b> coating segment. Each package adds layers and surfaces –
+      the warranty shown is for the painted-body coating.</p></div>
+    ${g("coat")}
+
+    <div class="sechead" id="other"><h2>03 — Studio Services</h2><h3>Wash, Interior &amp; Other</h3>
+      <p>Studio services, not segment-priced. Anything showing "Price on request" has no price in
+      <b>data.js</b> yet – set one with <b>Set a price</b> and it's saved on this device.</p></div>
+    ${g("other")}`;
+
+  loadHero($("#heroimg"), cur.name);
+  window.scrollTo(0, keep);
+  updateTotal();
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if(!t) return;
+
+  if(t.dataset.go){ goTo(t.dataset.go); return; }
+  if(t.dataset.pick){ ppfPick = t.dataset.pick; render(); if(ppfPick !== "both") goTo("ppf-" + ppfPick); return; }
+  if(t.dataset.add){
+    const k = t.dataset.add, on = !sel.has(k);
+    on ? sel.add(k) : sel.delete(k);
+    const card = document.getElementById("s-" + k);          // swap in place, no re-render
+    if(card){
+      card.classList.toggle("sel", on);
+      t.className = on ? "off" : "";
+      t.textContent = on ? "✓ Added to quote – remove" : "+ Add to quote";
+    }
+    updateTotal(); return;
+  }
+  if(t.dataset.edit){ editing = t.dataset.edit; render();
+    const i = document.querySelector(`[data-in="${editing}"]`); if(i){ i.focus(); i.select(); } return; }
+  if(t.dataset.cancel){ editing = null; render(); return; }
+  if(t.dataset.save){
+    const o = items.find(x => x.key === t.dataset.save);
+    const raw = document.querySelector(`[data-in="${o.key}"]`).value.trim();
+    const v = Number(raw);
+    if(raw === "" || !isFinite(v) || v < 0){ delete OV[o.scope]; sel.delete(o.key); }
+    else OV[o.scope] = Math.round(v);
+    saveOV(); editing = null; render(); return;
+  }
+});
+document.addEventListener("keydown", e => {
+  if(!editing) return;
+  if(e.key === "Enter"){ const b = document.querySelector(`[data-save="${editing}"]`); if(b) b.click(); }
+  if(e.key === "Escape"){ editing = null; render(); }
+});
+
+/* ---------- total / print / WhatsApp ---------- */
+function chosen(){ return items.filter(o => sel.has(o.key) && priceOf(o) != null); }
+function total(){ return chosen().reduce((a, o) => a + priceOf(o), 0); }
+function updateTotal(){
+  const c = chosen();
+  $("#bar").style.display = c.length ? "block" : "none";
+  $("#tAmt").textContent = inr(total());
+  $("#tSub").textContent = `${c.length} service${c.length > 1 ? "s" : ""} selected`;
+}
+$("#bClear").onclick = () => { sel.clear(); render(); };
+function quoteText(){
+  return `*Detailing Devils – Quotation*\nCar: ${cur.name}\nDate: ${new Date().toLocaleDateString("en-IN")}\n\n`
+    + chosen().map(o => `• ${o.name}: ${inr(priceOf(o))}`).join("\n")
+    + `\n\n*Total: ${inr(total())}*\n\n+91 9555 695 695 | www.detailingdevils.com`;
+}
+$("#bWa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(quoteText()), "_blank");
+$("#bPrint").onclick = () => {
+  $("#quote").innerHTML = `<div class="sechead"><h3>Quotation – ${new Date().toLocaleDateString("en-IN")}</h3></div>`
+    + `<p>${esc(cur.name)}</p>`
+    + `<p>${chosen().map(o => `${esc(o.name)} — ${inr(priceOf(o))}`).join("<br>")}</p>`
+    + `<p><b>Total: ${inr(total())}</b></p><p>+91 9555 695 695 · www.detailingdevils.com</p>`;
+  window.print();
+};
+
+
+/* ---------- back-to-top + active jump link ---------- */
+window.addEventListener("scroll", () => {
+  $("#totop").classList.toggle("show", scrollY > 700);
+  let c2 = null;
+  ["ppf","coat","other"].forEach(id => { const e = document.getElementById(id); if(e && e.getBoundingClientRect().top < 140) c2 = id; });
+  document.querySelectorAll(".jump a").forEach(a => a.classList.toggle("act2", a.getAttribute("href") === "#" + c2));
+}, {passive:true});
+$("#totop").onclick = () => scrollTo({top:0, behavior:"smooth"});
+
+/* ---------- go ---------- */
+boot();
+</script>
+</body>
+</html>
