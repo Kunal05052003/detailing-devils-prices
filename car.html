@@ -201,7 +201,7 @@
 
   .foot{color:var(--mut2);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px;
     display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-  #quote{display:none}
+  #quote{display:none;position:absolute;left:-10000px;top:0}
 
   /* ---------- readable dark cards: bright text, soft surfaces ---------- */
   :root{--mut:#b9b9c6;--mut2:#9494a3}
@@ -233,20 +233,58 @@
     .pricebox{text-align:left;min-width:0} .editrow{justify-content:flex-start}
     .big{font-size:27px} .herotext{padding:20px 18px}
   }
+  /* ---------- one-page quotation sheet ---------- */
+  #qsheet{font-family:inherit;color:#111;background:#fff;width:190mm;transform-origin:top left}
+  #qsheet .qhead{display:flex;justify-content:space-between;align-items:flex-start;
+    border-bottom:2px solid #e11d2e;padding-bottom:7px;margin-bottom:9px}
+  #qsheet .qhead img{height:30px}
+  #qsheet .qhead .qh2{text-align:right;font-size:10px;color:#444;line-height:1.5}
+  #qsheet .qhead .qh2 b{display:block;font-size:14px;color:#111;letter-spacing:-.3px}
+
+  #qsheet .qcar{display:flex;gap:11px;align-items:center;margin-bottom:9px}
+  #qsheet .qcar .qpic{width:62mm;height:34mm;flex:none;overflow:hidden;border:1px solid #d6d6de;
+    border-radius:6px;background:#f6f6f8;display:flex;align-items:center;justify-content:center}
+  #qsheet .qcar .qpic img{width:100%;height:100%;object-fit:cover}
+  #qsheet .qcar h1{font-size:19px;letter-spacing:-.5px;margin-bottom:4px}
+  #qsheet .qcar .qseg{font-size:10px;color:#555;line-height:1.6}
+  #qsheet .qcar .qseg span{display:inline-block;border:1px solid #cfcfd8;border-radius:5px;
+    padding:1px 7px;margin:0 5px 3px 0;background:#fafafc}
+
+  #qsheet .qitem{border:1px solid #d6d6de;border-radius:7px;padding:8px 10px;margin-bottom:7px;break-inside:avoid}
+  #qsheet .qitem .qtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    border-bottom:1px solid #ececf1;padding-bottom:5px;margin-bottom:6px}
+  #qsheet .qitem .qtop h3{font-size:13px;letter-spacing:-.2px}
+  #qsheet .qitem .qtop .qty{font-size:9px;color:#666;font-weight:500;display:block;margin-top:1px}
+  #qsheet .qitem .qtop .qpr{font-size:15px;font-weight:800;white-space:nowrap}
+  #qsheet .qwar{font-size:9.5px;background:#fff6f7;border:1px solid #f3c6cc;border-radius:5px;
+    padding:4px 7px;margin-bottom:6px;color:#7a1220}
+  #qsheet .qwar b{color:#e11d2e}
+  #qsheet .qcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+  #qsheet .qcols.one{grid-template-columns:1fr}
+  #qsheet .qb h5{font-size:8.5px;text-transform:uppercase;letter-spacing:.7px;color:#8a8a97;margin-bottom:3px}
+  #qsheet .qb ul{list-style:none}
+  #qsheet .qb li{font-size:9.5px;line-height:1.45;padding-left:9px;position:relative;color:#222}
+  #qsheet .qb li:before{content:"";position:absolute;left:0;top:5px;width:3px;height:3px;
+    border-radius:50%;background:#e11d2e}
+  #qsheet .qb .qp span{display:inline-block;font-size:9px;border:1px solid #dcdce3;background:#fafafc;
+    border-radius:4px;padding:1px 6px;margin:0 4px 3px 0;color:#222}
+
+  #qsheet .qtot{display:flex;justify-content:space-between;align-items:center;
+    background:#111;color:#fff;border-radius:7px;padding:8px 12px;margin-top:4px}
+  #qsheet .qtot small{font-size:9.5px;color:#c9c9d2;display:block}
+  #qsheet .qtot b{font-size:19px;letter-spacing:-.5px}
+  #qsheet .qfoot{display:flex;justify-content:space-between;font-size:8.5px;color:#777;
+    margin-top:7px;border-top:1px solid #e3e3ea;padding-top:5px}
+
+  @page{size:A4 portrait;margin:10mm}
   @media print{
-    body{background:#fff;color:#000} body:before{display:none}
-    .quick,.totop,.topbar,.jump,.bar,.act,.warn,.shot,button{display:none!important}
-    .hero{display:block;border:0;box-shadow:none;background:#fff}
-    .media{min-height:0;aspect-ratio:auto;height:170px;background:#fff}.media .bg,.herostats{display:none}
-    .media .fg{position:static;height:170px}
-    .herotext{padding:10px 0;background:none} .herotext h1{color:#000}
-    .tag{background:#fff;color:#000;border-color:#999}
-    .svc{background:#fff;border:1px solid #999;color:#000;break-inside:avoid;box-shadow:none}
-    .svc:not(.sel){display:none}
-    .big{background:none;color:#000;-webkit-text-fill-color:#000}
-    .spec,.pills span{background:#fff;border-color:#bbb;color:#000}
-    .sechead h3,.block li{color:#000} .lead,.spec b,.block h5{color:#333}
-    #quote{display:block}
+    html,body{background:#fff!important;color:#000}
+    body:before{display:none!important}
+    .wrap>*{display:none!important}
+    .bar,.totop,.topbar,.jump,.quick,.warn,.shot,button{display:none!important}
+    .wrap{max-width:none;padding:0;margin:0}
+    #quote{display:block!important;position:static!important;left:auto;margin:0;padding:0}
+    #qsheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -615,14 +653,99 @@ function quoteText(){
     + `\n\n*Total: ${inr(total())}*\n\n+91 9555 695 695 | www.detailingdevils.com`;
 }
 $("#bWa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(quoteText()), "_blank");
-$("#bPrint").onclick = () => {
-  $("#quote").innerHTML = `<div class="sechead"><h3>Quotation – ${new Date().toLocaleDateString("en-IN")}</h3></div>`
-    + `<p>${esc(cur.name)}</p>`
-    + `<p>${chosen().map(o => `${esc(o.name)} — ${inr(priceOf(o))}`).join("<br>")}</p>`
-    + `<p><b>Total: ${inr(total())}</b></p><p>+91 9555 695 695 · www.detailingdevils.com</p>`;
-  window.print();
-};
+function specVal(o, label){
+  const r = (o.specs || []).find(x => x[0] === label);
+  return r && r[1] && r[1] !== "-" && r[1] !== "\u2014" ? r[1] : null;
+}
+function qBlock(title, html){ return html ? `<div class="qb"><h5>${title}</h5>${html}</div>` : ""; }
 
+function buildQuoteSheet(){
+  const c = chosen();
+  const photo = heroSrc || FALLBACK;
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+
+  const itemsHtml = c.map(o => {
+    const war = specVal(o, "Warranty") || specVal(o, "Warranty / durability");
+    const extra = ["Thickness","Hardness","Layers","Finish","Duration","Turnaround"]
+      .map(k => { const v = specVal(o, k); return v ? `${k}: ${v}` : null; })
+      .filter(Boolean).join("  \u00b7  ");
+    const inc = (o.includes || []).length
+      ? `<ul>${o.includes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : "";
+    const cov = (o.covers || []).length
+      ? `<div class="qp">${o.covers.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
+    const ben = (o.benefits || []).length
+      ? `<div class="qp">${o.benefits.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
+    const right = cov || ben;
+    return `<div class="qitem">
+      <div class="qtop">
+        <div><h3>${esc(o.name)}</h3><span class="qty">${esc(o.type)}${extra ? " \u00b7 " + esc(extra) : ""}</span></div>
+        <div class="qpr">${inr(priceOf(o))}</div>
+      </div>
+      ${war ? `<div class="qwar"><b>Warranty cover:</b> ${esc(war)}${o.aftercare ? " \u00b7 Aftercare: " + esc(o.aftercare) : ""}</div>` : ""}
+      <div class="qcols ${right ? "" : "one"}">
+        ${qBlock("What we provide in this service", inc)}
+        ${qBlock(cov ? "What we cover" : "Benefits", cov || ben)}
+      </div>
+      ${cov && ben ? `<div class="qcols one" style="margin-top:5px">${qBlock("Benefits", ben)}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  return `<div id="qsheet">
+    <div class="qhead">
+      <img src="images/logo.png" alt="Detailing Devils">
+      <div class="qh2"><b>Quotation</b>${new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"})}<br>Prime Studio \u00b7 Pune, Wakad</div>
+    </div>
+    <div class="qcar">
+      <div class="qpic"><img src="${photo}" alt=""></div>
+      <div>
+        <h1>${esc(cur.name)}</h1>
+        <div class="qseg">
+          <span>PPF \u00b7 ${esc(ppfSeg.name)}</span><span>Coating \u00b7 ${esc(coatSeg.name)}</span>
+          <span>${c.length} service${c.length > 1 ? "s" : ""}</span>
+        </div>
+      </div>
+    </div>
+    ${itemsHtml}
+    <div class="qtot"><div>Grand total<small>All selected services \u00b7 incl. above</small></div><b>${inr(total())}</b></div>
+    <div class="qfoot">
+      <span>All prices in INR. Valid 15 days. Taxes extra where applicable.</span>
+      <span>+91 9555 695 695 \u00b7 www.detailingdevils.com</span>
+    </div>
+  </div>`;
+}
+
+/* shrink the sheet so everything lands on a single A4 page */
+function fitOnePage(){
+  const sheet = document.getElementById("qsheet");
+  if(!sheet) return;
+  sheet.style.transform = "none";
+  const MAX = 277 / 25.4 * 96;                 // A4 height minus 10mm margins, in px
+  const h = sheet.getBoundingClientRect().height;
+  if(h > MAX){
+    const f = Math.max(0.4, MAX / h);
+    sheet.style.transform = `scale(${f})`;
+    document.getElementById("quote").style.height = (h * f) + "px";
+  } else {
+    document.getElementById("quote").style.height = "";
+  }
+}
+
+$("#bPrint").onclick = () => {
+  if(!chosen().length) return;
+  const q = $("#quote");
+  q.innerHTML = buildQuoteSheet();
+  q.style.display = "block";                   // measurable while we size it
+  const img = q.querySelector(".qpic img");
+  let done = false;
+  const go = () => {
+    if(done) return; done = true;
+    fitOnePage();
+    window.print();
+    q.style.display = "";
+  };
+  if(img && !img.complete){ img.onload = img.onerror = go; setTimeout(go, 1200); }
+  else go();
+};
 
 /* ---------- back-to-top + active jump link ---------- */
 window.addEventListener("scroll", () => {
