@@ -326,7 +326,7 @@
   #qsheet .qtot .qr b{font-size:23px;letter-spacing:-.8px;display:block;line-height:1}
   #qsheet .qtot .qr small{font-size:7.5px;letter-spacing:1.2px;color:#ff9aa3;font-weight:700}
 
-  #qsheet .qfoot{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:var(--mut2);
+  #qsheet .qfoot{display:flex;justify-content:flex-end;align-items:center;font-size:8px;color:var(--mut2);
     margin-top:7px;border-top:1px solid var(--ln);padding-top:5px}
   #qsheet .qfoot b{color:#3a3a46}
 
@@ -353,7 +353,7 @@
 
   <div class="foot">
     <div>All prices in INR.</div>
-    <div style="display:flex;align-items:center;gap:14px"><img src="images/logo.png" alt="Detailing Devils"><span>+91 9555 695 695 &middot; www.detailingdevils.com</span></div>
+    <div style="display:flex;align-items:center;gap:14px"><img src="images/logo.png" alt="Detailing Devils"><span>+91 91852 92828 &middot; www.detailingdevils.com</span></div>
   </div>
   <button class="totop" id="totop" aria-label="Back to top">&uarr;</button>
   <div id="quote"></div>
@@ -704,7 +704,7 @@ $("#bClear").onclick = () => { sel.clear(); render(); };
 function quoteText(){
   return `*Detailing Devils – Quotation*\nCar: ${cur.name}\nDate: ${new Date().toLocaleDateString("en-IN")}\n\n`
     + chosen().map(o => `• ${o.name}: ${inr(priceOf(o))}`).join("\n")
-    + `\n\n*Total: ${inr(total())}*\n\n+91 9555 695 695 | www.detailingdevils.com`;
+    + `\n\n*Total: ${inr(total())}*\n\n+91 91852 92828 | www.detailingdevils.com`;
 }
 $("#bWa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(quoteText()), "_blank");
 function specVal(o, label){
@@ -790,8 +790,7 @@ function buildQuoteSheet(){
     </div>
 
     <div class="qfoot">
-      <span>All prices in INR \u00b7 Valid 15 days \u00b7 Taxes extra where applicable</span>
-      <span><b>+91 9555 695 695</b> \u00b7 www.detailingdevils.com</span>
+      <span><b>+91 91852 92828</b> \u00b7 www.detailingdevils.com</span>
     </div>
   </div>`;
 }
