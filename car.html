@@ -234,47 +234,101 @@
     .big{font-size:27px} .herotext{padding:20px 18px}
   }
   /* ---------- one-page quotation sheet ---------- */
-  #qsheet{font-family:inherit;color:#111;background:#fff;width:190mm;transform-origin:top left}
-  #qsheet .qhead{display:flex;justify-content:space-between;align-items:flex-start;
-    border-bottom:2px solid #e11d2e;padding-bottom:7px;margin-bottom:9px}
-  #qsheet .qhead img{height:30px}
-  #qsheet .qhead .qh2{text-align:right;font-size:10px;color:#444;line-height:1.5}
-  #qsheet .qhead .qh2 b{display:block;font-size:14px;color:#111;letter-spacing:-.3px}
+  #qsheet{font-family:inherit;color:#14141a;background:#fff;width:190mm;transform-origin:top left;
+    --ink:#14141a;--mut:#6c6c7a;--mut2:#9a9aa8;--ln:#e4e4ec;--acc:#e11d2e}
 
-  #qsheet .qcar{display:flex;gap:11px;align-items:center;margin-bottom:9px}
-  #qsheet .qcar .qpic{width:62mm;height:34mm;flex:none;overflow:hidden;border:1px solid #d6d6de;
-    border-radius:6px;background:#f6f6f8;display:flex;align-items:center;justify-content:center}
+  /* header band */
+  #qsheet .qhead{display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(110deg,#17171f 0%,#23232e 55%,#2d1118 100%);
+    border-radius:10px;padding:9px 14px;color:#fff;margin-bottom:9px;position:relative;overflow:hidden}
+  #qsheet .qhead:after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;
+    border-radius:50%;background:#e11d2e;opacity:.17}
+  #qsheet .qhead img{height:27px;position:relative;z-index:1}
+  #qsheet .qhead .qh2{text-align:right;font-size:9px;color:#b9b9c6;line-height:1.55;position:relative;z-index:1}
+  #qsheet .qhead .qh2 b{display:block;font-size:13px;color:#fff;letter-spacing:2.4px;font-weight:800}
+  #qsheet .qhead .qh2 em{font-style:normal;color:#ff8a94;font-weight:700}
+
+  /* car strip */
+  #qsheet .qcar{display:flex;gap:11px;align-items:stretch;margin-bottom:10px}
+  #qsheet .qcar .qpic{width:66mm;height:36mm;flex:none;overflow:hidden;border-radius:9px;
+    background:#f1f1f5;position:relative;border:1px solid var(--ln)}
   #qsheet .qcar .qpic img{width:100%;height:100%;object-fit:cover}
-  #qsheet .qcar h1{font-size:19px;letter-spacing:-.5px;margin-bottom:4px}
-  #qsheet .qcar .qseg{font-size:10px;color:#555;line-height:1.6}
-  #qsheet .qcar .qseg span{display:inline-block;border:1px solid #cfcfd8;border-radius:5px;
-    padding:1px 7px;margin:0 5px 3px 0;background:#fafafc}
+  #qsheet .qcar .qinfo{flex:1;display:flex;flex-direction:column;justify-content:center;
+    border:1px solid var(--ln);border-left:3px solid var(--acc);border-radius:9px;padding:9px 12px;
+    background:linear-gradient(135deg,#fafafc,#f4f4f8)}
+  #qsheet .qcar .qeyeb{font-size:7.5px;letter-spacing:1.6px;color:var(--mut2);font-weight:700;margin-bottom:2px}
+  #qsheet .qcar h1{font-size:21px;letter-spacing:-.6px;line-height:1.1;margin-bottom:6px}
+  #qsheet .qchips span{display:inline-block;font-size:8.5px;font-weight:600;border:1px solid #dcdce4;
+    border-radius:20px;padding:2px 9px;margin:0 4px 3px 0;background:#fff;color:#3a3a46}
+  #qsheet .qchips span i{font-style:normal;color:var(--mut2);font-weight:500}
 
-  #qsheet .qitem{border:1px solid #d6d6de;border-radius:7px;padding:8px 10px;margin-bottom:7px;break-inside:avoid}
-  #qsheet .qitem .qtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-    border-bottom:1px solid #ececf1;padding-bottom:5px;margin-bottom:6px}
-  #qsheet .qitem .qtop h3{font-size:13px;letter-spacing:-.2px}
-  #qsheet .qitem .qtop .qty{font-size:9px;color:#666;font-weight:500;display:block;margin-top:1px}
-  #qsheet .qitem .qtop .qpr{font-size:15px;font-weight:800;white-space:nowrap}
-  #qsheet .qwar{font-size:9.5px;background:#fff6f7;border:1px solid #f3c6cc;border-radius:5px;
-    padding:4px 7px;margin-bottom:6px;color:#7a1220}
-  #qsheet .qwar b{color:#e11d2e}
-  #qsheet .qcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+  /* service card */
+  #qsheet .qitem{border:1px solid var(--ln);border-radius:9px;padding:0 0 8px;margin-bottom:7px;
+    break-inside:avoid;overflow:hidden;background:#fff}
+  #qsheet .qitem .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:linear-gradient(90deg,#f7f7fa,#fbfbfd);border-bottom:1px solid var(--ln);padding:7px 11px}
+  #qsheet .qitem .qno{width:15px;height:15px;flex:none;border-radius:50%;background:var(--acc);color:#fff;
+    font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:8px}
+  #qsheet .qitem .qnm{display:flex;align-items:center;min-width:0}
+  #qsheet .qitem h3{font-size:13px;letter-spacing:-.25px;line-height:1.2}
+  #qsheet .qitem .qty{font-size:8.5px;color:var(--mut);font-weight:500;display:block;margin-top:1px}
+  #qsheet .qitem .qpr{text-align:right;flex:none}
+  #qsheet .qitem .qpr b{font-size:16px;font-weight:800;letter-spacing:-.4px;display:block;line-height:1}
+  #qsheet .qitem .qpr small{font-size:7px;letter-spacing:1.1px;color:var(--mut2);font-weight:700}
+  #qsheet .qbody{padding:7px 11px 0}
+  #qsheet .qitem .qnm>div{min-width:0}
+
+  #qsheet .qwar{display:flex;align-items:center;gap:7px;font-size:9px;border-radius:6px;
+    background:linear-gradient(90deg,#fff3f4,#fffafa);border:1px solid #f4ccd2;
+    padding:4px 8px;margin-bottom:6px;color:#6f1220}
+  #qsheet .qwar .shld{width:12px;height:12px;flex:none;border-radius:3px;background:var(--acc);color:#fff;
+    font-size:7.5px;display:flex;align-items:center;justify-content:center;font-weight:800}
+  #qsheet .qwar b{color:#b1152a;font-weight:800}
+
+  #qsheet .qcols{display:grid;grid-template-columns:1.08fr 1fr;gap:5px 13px}
   #qsheet .qcols.one{grid-template-columns:1fr}
-  #qsheet .qb h5{font-size:8.5px;text-transform:uppercase;letter-spacing:.7px;color:#8a8a97;margin-bottom:3px}
-  #qsheet .qb ul{list-style:none}
-  #qsheet .qb li{font-size:9.5px;line-height:1.45;padding-left:9px;position:relative;color:#222}
-  #qsheet .qb li:before{content:"";position:absolute;left:0;top:5px;width:3px;height:3px;
-    border-radius:50%;background:#e11d2e}
-  #qsheet .qb .qp span{display:inline-block;font-size:9px;border:1px solid #dcdce3;background:#fafafc;
-    border-radius:4px;padding:1px 6px;margin:0 4px 3px 0;color:#222}
+  #qsheet .qb h5{font-size:7.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut2);
+    font-weight:800;margin-bottom:3px;padding-bottom:2px;border-bottom:1px solid #f0f0f5}
+  #qsheet .qb ul{list-style:none;margin:0;padding:0}
+  #qsheet .qb li{font-size:9px;line-height:1.5;padding-left:11px;position:relative;color:#2a2a34}
+  #qsheet .qb li:before{content:"\2713";position:absolute;left:0;top:0;font-size:7.5px;
+    color:var(--acc);font-weight:800}
+  #qsheet .qb .qp span{display:inline-block;font-size:8.5px;border:1px solid #e2e2ea;background:#fafafc;
+    border-radius:20px;padding:1.5px 7px;margin:0 3px 3px 0;color:#32323c}
+  #qsheet .qb .qp.ben span{background:#fff6f7;border-color:#f3cdd3;color:#8a1626;font-weight:600}
 
-  #qsheet .qtot{display:flex;justify-content:space-between;align-items:center;
-    background:#111;color:#fff;border-radius:7px;padding:8px 12px;margin-top:4px}
-  #qsheet .qtot small{font-size:9.5px;color:#c9c9d2;display:block}
-  #qsheet .qtot b{font-size:19px;letter-spacing:-.5px}
-  #qsheet .qfoot{display:flex;justify-content:space-between;font-size:8.5px;color:#777;
-    margin-top:7px;border-top:1px solid #e3e3ea;padding-top:5px}
+  /* complimentary panel */
+  #qsheet .qfree{border:1px solid #cfe6d6;border-radius:9px;overflow:hidden;margin-bottom:7px;break-inside:avoid;
+    background:linear-gradient(135deg,#f3fbf5,#fbfdfb)}
+  #qsheet .qfree .qfh{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#0f7a3d,#17964d);
+    color:#fff;padding:5px 11px}
+  #qsheet .qfree .qfh b{font-size:10px;letter-spacing:.4px;font-weight:800}
+  #qsheet .qfree .qfh small{font-size:8px;color:#c9f0d7;margin-left:auto;letter-spacing:.3px}
+  #qsheet .qfree .qfh .gift{width:13px;height:13px;border-radius:4px;background:#ffffff2e;
+    display:flex;align-items:center;justify-content:center;font-size:8px}
+  #qsheet .qfree .qfg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 11px}
+  #qsheet .qfree .qf{background:#fff;border:1px solid #d9ebe0;border-radius:7px;padding:6px 8px;position:relative}
+  #qsheet .qfree .qf .tag{position:absolute;top:5px;right:6px;font-size:6.5px;font-weight:800;letter-spacing:.8px;
+    background:#0f7a3d;color:#fff;border-radius:3px;padding:1px 4px}
+  #qsheet .qfree .qf b{display:block;font-size:14px;color:#0f7a3d;line-height:1;letter-spacing:-.5px}
+  #qsheet .qfree .qf strong{display:block;font-size:9.5px;margin:3px 0 1px;color:#17171f;letter-spacing:-.1px}
+  #qsheet .qfree .qf span{display:block;font-size:8px;color:var(--mut);line-height:1.4}
+
+  /* total */
+  #qsheet .qtot{display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden;
+    background:linear-gradient(110deg,#17171f,#24242f 60%,#3a1119);color:#fff;border-radius:9px;padding:9px 14px}
+  #qsheet .qtot:after{content:"";position:absolute;right:-22px;bottom:-30px;width:88px;height:88px;
+    border-radius:50%;background:var(--acc);opacity:.2}
+  #qsheet .qtot .ql{position:relative;z-index:1}
+  #qsheet .qtot .ql b{font-size:11px;letter-spacing:.3px;display:block}
+  #qsheet .qtot .ql small{font-size:8.5px;color:#b9b9c6;display:block;margin-top:1px}
+  #qsheet .qtot .qr{position:relative;z-index:1;text-align:right}
+  #qsheet .qtot .qr b{font-size:23px;letter-spacing:-.8px;display:block;line-height:1}
+  #qsheet .qtot .qr small{font-size:7.5px;letter-spacing:1.2px;color:#ff9aa3;font-weight:700}
+
+  #qsheet .qfoot{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:var(--mut2);
+    margin-top:7px;border-top:1px solid var(--ln);padding-top:5px}
+  #qsheet .qfoot b{color:#3a3a46}
 
   @page{size:A4 portrait;margin:10mm}
   @media print{
@@ -284,7 +338,7 @@
     .bar,.totop,.topbar,.jump,.quick,.warn,.shot,button{display:none!important}
     .wrap{max-width:none;padding:0;margin:0}
     #quote{display:block!important;position:static!important;left:auto;margin:0;padding:0}
-    #qsheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #qsheet,#qsheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -659,12 +713,21 @@ function specVal(o, label){
 }
 function qBlock(title, html){ return html ? `<div class="qb"><h5>${title}</h5>${html}</div>` : ""; }
 
+/* free add-ons that go out with every quotation */
+const FREEBIES = [
+  {n:"2",  t:"Premium Wash",            d:"Two full premium washes, on us"},
+  {n:"1",  t:"Interior Detailing",      d:"Complete interior detail \u00b7 redeem anytime"},
+  {n:"\u2605", t:"Interior PPF",        d:"Interior film protection \u2013 free of cost"}
+];
+
 function buildQuoteSheet(){
   const c = chosen();
   const photo = heroSrc || FALLBACK;
   const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const dt = new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"});
+  const ref = "DD-" + String(Date.now()).slice(-6);
 
-  const itemsHtml = c.map(o => {
+  const itemsHtml = c.map((o, n) => {
     const war = specVal(o, "Warranty") || specVal(o, "Warranty / durability");
     const extra = ["Thickness","Hardness","Layers","Finish","Duration","Turnaround"]
       .map(k => { const v = specVal(o, k); return v ? `${k}: ${v}` : null; })
@@ -674,42 +737,61 @@ function buildQuoteSheet(){
     const cov = (o.covers || []).length
       ? `<div class="qp">${o.covers.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
     const ben = (o.benefits || []).length
-      ? `<div class="qp">${o.benefits.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
+      ? `<div class="qp ben">${o.benefits.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
     const right = cov || ben;
     return `<div class="qitem">
       <div class="qtop">
-        <div><h3>${esc(o.name)}</h3><span class="qty">${esc(o.type)}${extra ? " \u00b7 " + esc(extra) : ""}</span></div>
-        <div class="qpr">${inr(priceOf(o))}</div>
+        <div class="qnm"><span class="qno">${n + 1}</span>
+          <div><h3>${esc(o.name)}</h3><span class="qty">${esc(o.type)}${extra ? " \u00b7 " + esc(extra) : ""}</span></div>
+        </div>
+        <div class="qpr"><b>${inr(priceOf(o))}</b><small>PRICE</small></div>
       </div>
-      ${war ? `<div class="qwar"><b>Warranty cover:</b> ${esc(war)}${o.aftercare ? " \u00b7 Aftercare: " + esc(o.aftercare) : ""}</div>` : ""}
-      <div class="qcols ${right ? "" : "one"}">
-        ${qBlock("What we provide in this service", inc)}
-        ${qBlock(cov ? "What we cover" : "Benefits", cov || ben)}
+      <div class="qbody">
+        ${war ? `<div class="qwar"><span class="shld">\u2713</span><span><b>Warranty cover:</b> ${esc(war)}${o.aftercare ? " \u00b7 Aftercare: " + esc(o.aftercare) : ""}</span></div>` : ""}
+        <div class="qcols ${right ? "" : "one"}">
+          ${qBlock("What we provide in this service", inc)}
+          ${qBlock(cov ? "What we cover" : "Key benefits", cov || ben)}
+        </div>
+        ${cov && ben ? `<div class="qcols one" style="margin-top:5px">${qBlock("Key benefits", ben)}</div>` : ""}
       </div>
-      ${cov && ben ? `<div class="qcols one" style="margin-top:5px">${qBlock("Benefits", ben)}</div>` : ""}
     </div>`;
   }).join("");
+
+  const freeHtml = `<div class="qfree">
+    <div class="qfh"><span class="gift">\u2726</span><b>COMPLIMENTARY WITH THIS QUOTATION</b><small>No extra charge</small></div>
+    <div class="qfg">${FREEBIES.map(f => `<div class="qf"><span class="tag">FREE</span>
+      <b>${f.n}</b><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></div>`).join("")}</div>
+  </div>`;
 
   return `<div id="qsheet">
     <div class="qhead">
       <img src="images/logo.png" alt="Detailing Devils">
-      <div class="qh2"><b>Quotation</b>${new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"})}<br>Prime Studio \u00b7 Pune, Wakad</div>
+      <div class="qh2"><b>QUOTATION</b>${dt} \u00b7 Ref ${ref}<br><em>Prime Studio</em> \u00b7 Pune, Wakad</div>
     </div>
+
     <div class="qcar">
       <div class="qpic"><img src="${photo}" alt=""></div>
-      <div>
+      <div class="qinfo">
+        <div class="qeyeb">PREPARED FOR</div>
         <h1>${esc(cur.name)}</h1>
-        <div class="qseg">
-          <span>PPF \u00b7 ${esc(ppfSeg.name)}</span><span>Coating \u00b7 ${esc(coatSeg.name)}</span>
-          <span>${c.length} service${c.length > 1 ? "s" : ""}</span>
+        <div class="qchips">
+          <span><i>PPF</i> ${esc(ppfSeg.name)}</span><span><i>Coating</i> ${esc(coatSeg.name)}</span>
+          <span><i>Services</i> ${c.length}</span><span><i>Free add-ons</i> ${FREEBIES.length}</span>
         </div>
       </div>
     </div>
+
     ${itemsHtml}
-    <div class="qtot"><div>Grand total<small>All selected services \u00b7 incl. above</small></div><b>${inr(total())}</b></div>
+    ${freeHtml}
+
+    <div class="qtot">
+      <div class="ql"><b>Grand Total</b><small>${c.length} service${c.length > 1 ? "s" : ""} \u00b7 ${FREEBIES.length} complimentary add-ons included</small></div>
+      <div class="qr"><b>${inr(total())}</b><small>ALL INCLUSIVE</small></div>
+    </div>
+
     <div class="qfoot">
-      <span>All prices in INR. Valid 15 days. Taxes extra where applicable.</span>
-      <span>+91 9555 695 695 \u00b7 www.detailingdevils.com</span>
+      <span>All prices in INR \u00b7 Valid 15 days \u00b7 Taxes extra where applicable</span>
+      <span><b>+91 9555 695 695</b> \u00b7 www.detailingdevils.com</span>
     </div>
   </div>`;
 }
