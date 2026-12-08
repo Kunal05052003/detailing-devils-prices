@@ -486,6 +486,20 @@ const SERVICE_DETAILS = {
     benefits: ["Complete paint protection", "Self-healing film", "Resale value protected", "Fully reversible"],
     notes: ["PRICED AFTER INSPECTION - panel count and strip-down time decide the price.", "Confirm with Head Office."]
   },
+  "Bike Premium Wash": {
+    tagline: "A proper hand wash for a bike - not a pressure-gun blast at the local stand.",
+    duration: "45-60 min", warranty: "-",
+    includes: ["pH-neutral foam wash", "Chain and sprocket rinse (no direct jet)", "Wheel and spoke clean", "Panel-safe dry with microfibre", "Chain lube top-up", "Tyre and plastic dressing"],
+    benefits: ["No swirl marks on the tank", "Safe around electricals", "Chain stays lubricated", "In and out in an hour"],
+    notes: ["This is the wash used for the free-wash cards issued with a bike quotation.", "Confirm with Head Office."]
+  },
+  "Bike Head Light & Visor PPF": {
+    tagline: "Film on the headlamp and the windscreen visor - the two parts stones always find.",
+    duration: "1-2 hrs", warranty: "3-5 Years",
+    includes: ["Lens and visor decontamination", "Pre-cut film application", "Heat set around the curve", "Edge seal", "Handover check"],
+    benefits: ["No stone cracks in the lamp", "Visor stays clear", "Stops UV yellowing", "Cheap compared to a new lamp"],
+    notes: ["A deeply scratched visor should be replaced, not filmed. Inspect first.", "Confirm with Head Office."]
+  },
   "Bike Scratch Removal & Paint Correction": {
     tagline: "Machine correction on bike bodywork - for scratches still inside the clear coat.",
     duration: "3-5 hrs", warranty: "-",

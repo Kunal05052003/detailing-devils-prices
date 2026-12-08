@@ -177,7 +177,61 @@ const OTHER_SERVICES = [
   { name: "Bike Graphene Coating", cat: "bike", price: null, confirm: true },
   { name: "Bike PPF – Tank & Fairing", cat: "bike", price: null, confirm: true },
   { name: "Bike PPF – Full Body", cat: "bike", price: null, confirm: true },
-  { name: "Bike Scratch Removal & Paint Correction", cat: "bike", price: null, confirm: true }
+  { name: "Bike Scratch Removal & Paint Correction", cat: "bike", price: null, confirm: true },
+  { name: "Bike Premium Wash", cat: "bike", price: null, confirm: true },
+  { name: "Bike Head Light & Visor PPF", cat: "bike", price: null, confirm: true }
+];
+
+/* ---------- Bike segments ----------
+   Two-wheelers are NOT priced off the car segments. Every bike is quoted
+   after inspection - bodywork, fairing count and tank size decide the job. */
+const BIKE_SEGMENTS = {
+  "commuter":  { name: "Commuter & Scooter" },
+  "sports":    { name: "Sports / Naked" },
+  "cruiser":   { name: "Cruiser & Modern Classic" },
+  "adventure": { name: "Adventure & Tourer" },
+  "superbike": { name: "Superbike & Imported" }
+};
+
+/* ---------- Bikes ----------
+   [name, bikeSegment, aliases]
+   Segments are assigned by us for quoting structure - there is no bike
+   price list on file. Photos follow the same rule as cars:
+   images/<name-slug>.jpg|png|webp, else the built-in bike illustration. */
+const BIKES = [
+  // Commuter & scooter
+  ["Honda Activa", "commuter", ["activa"]],
+  ["TVS Jupiter", "commuter", ["jupiter"]],
+  ["Hero Splendor Plus", "commuter", ["splendor"]],
+  ["Honda Shine", "commuter", ["shine"]],
+  ["Bajaj Pulsar 125", "commuter", ["pulsar 125"]],
+  ["Suzuki Access 125", "commuter", ["access"]],
+  // Sports / naked
+  ["Bajaj Pulsar NS200", "sports", ["ns200", "pulsar ns"]],
+  ["TVS Apache RTR 160", "sports", ["apache", "rtr"]],
+  ["Yamaha R15", "sports", ["r15"]],
+  ["Yamaha MT-15", "sports", ["mt15", "mt 15"]],
+  ["KTM Duke 390", "sports", ["duke", "duke 390"]],
+  ["Honda Hornet 2.0", "sports", ["hornet"]],
+  // Cruiser & modern classic
+  ["Royal Enfield Classic 350", "cruiser", ["classic 350", "re classic"]],
+  ["Royal Enfield Bullet 350", "cruiser", ["bullet"]],
+  ["Royal Enfield Meteor 350", "cruiser", ["meteor"]],
+  ["Royal Enfield Hunter 350", "cruiser", ["hunter"]],
+  ["Jawa 42", "cruiser", ["jawa"]],
+  ["Honda CB350", "cruiser", ["cb350", "hness", "h'ness"]],
+  // Adventure & tourer
+  ["Royal Enfield Himalayan", "adventure", ["himalayan"]],
+  ["KTM Adventure 390", "adventure", ["adventure 390", "ktm adv"]],
+  ["Hero Xpulse 200", "adventure", ["xpulse"]],
+  ["Royal Enfield Interceptor 650", "adventure", ["interceptor", "int 650"]],
+  // Superbike & imported
+  ["Kawasaki Ninja 650", "superbike", ["ninja"]],
+  ["Harley-Davidson X440", "superbike", ["harley", "x440"]],
+  ["Triumph Speed 400", "superbike", ["triumph", "speed 400"]],
+  ["BMW G 310 R", "superbike", ["bmw bike", "g310"]],
+  ["Ducati Panigale", "superbike", ["ducati", "panigale"]],
+  ["Kawasaki Ninja ZX-10R", "superbike", ["zx10r", "zx-10r"]]
 ];
 
 /* ---------- Cars ----------

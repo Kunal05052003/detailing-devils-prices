@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detailing Devils – Car Price Finder</title>
+<title>Detailing Devils – Car &amp; Bike Price Finder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="images/favicon.webp">
@@ -102,6 +102,24 @@
   button:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px var(--red2)}
   .hint{color:var(--mut2);font-size:13px;margin:14px 0 0}
   .foot{text-align:center;color:var(--mut2);font-size:13px;margin-top:40px}
+  .modes{display:flex;gap:9px;justify-content:center;margin:20px 0 0}
+  .mode{background:var(--card);border:1px solid var(--line);color:#d4d4dc;padding:10px 22px;
+    border-radius:30px;font-size:14.5px;font-weight:700;box-shadow:none;display:flex;align-items:center;gap:8px}
+  .mode:hover{border-color:var(--red);transform:none;box-shadow:none}
+  .mode.on{background:linear-gradient(135deg,var(--red),#c01024);border-color:var(--red);color:#fff}
+  .mode small{opacity:.75;font-size:12px}
+  .sugg .kd{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+    color:var(--red3);background:#e11d2e1f;border:1px solid #e11d2e44;border-radius:20px;padding:2px 8px;margin-left:8px}
+  @media (max-width:560px){
+    .wrap{padding:0 14px 70px}
+    .mode{padding:9px 16px;font-size:13.5px}
+    .stats div{padding:7px 12px;min-width:78px}
+    .stats b{font-size:18px}
+    .search input{font-size:16px;padding:15px 16px 15px 48px}
+    .pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    select,button{width:100%}
+    .row{flex-direction:column;align-items:stretch}
+  }
 </style>
 </head>
 <body>
@@ -110,38 +128,58 @@
     <img class="logo" src="images/logo.png" alt="Detailing Devils">
     <div class="studio">Prime Studio &middot; Pune, Wakad</div>
     <h1 class="vh">Detailing Devils</h1>
-    <div class="kicker">Car Price Finder</div>
-    <p class="sub">Search any car &rarr; every PPF finish, ceramic &amp; graphene coating, detailing, scratch &amp; dent and bike service in one tap</p>
-    <div class="stats"><div><b id="stCars">0</b><span>Cars</span></div><div><b id="stFilms">0</b><span>PPF films</span></div><div><b id="stCoat">0</b><span>Coatings</span></div><div><b id="stSvc">0</b><span>Services</span></div></div>
+    <div class="kicker">Car &amp; Bike Price Finder</div>
+    <p class="sub">Search any car or bike &rarr; every PPF finish, ceramic &amp; graphene coating, detailing, scratch &amp; dent and bike service in one tap</p>
+    <div class="stats"><div><b id="stCars">0</b><span>Cars</span></div><div><b id="stBikes">0</b><span>Bikes</span></div><div><b id="stFilms">0</b><span>PPF films</span></div><div><b id="stCoat">0</b><span>Coatings</span></div><div><b id="stSvc">0</b><span>Services</span></div></div>
   </header>
 
   <div class="search">
     <input id="q" type="search" placeholder="e.g. Swift, Creta, Nexon, BMW 3 Series…" autocomplete="off" autofocus>
     <div class="sugg" id="sugg"></div>
   </div>
-  <div class="pop"><h3>Popular cars</h3><div class="pgrid" id="pgrid"></div></div>
+  <div class="modes" id="modes">
+    <button class="mode on" data-m="car">Cars <small id="mCar"></small></button>
+    <button class="mode" data-m="bike">Bikes <small id="mBike"></small></button>
+  </div>
 
-  <div class="pop"><h3>Browse all cars</h3>
+  <div class="pop"><h3 id="popH">Popular cars</h3><div class="pgrid" id="pgrid"></div></div>
+
+  <div class="pop"><h3 id="allH">Browse all cars</h3>
     <div class="tabs" id="tabs"></div><div class="pgrid" id="agrid"></div></div>
 
   <div class="seg">
     <h3>Not listed</h3>
-    <h4>Car not in the list?</h4>
-    <div class="row">
+    <h4 id="segH">Car not in the list?</h4>
+    <div class="row" id="carSeg">
       <select id="cPpf"></select>
       <select id="cCoat"></select>
       <button id="cGo">Show full details</button>
     </div>
-    <p class="hint">Pick the PPF and coating segment by hand and we'll open the same detail page.</p>
+    <div class="row" id="bikeSeg" style="display:none">
+      <select id="cBseg"></select>
+      <button id="bGo">Show full details</button>
+    </div>
+    <p class="hint" id="segHint">Pick the PPF and coating segment by hand and we'll open the same detail page.</p>
   </div>
 
   <div class="foot">+91 91852 92828 &middot; www.detailingdevils.com</div>
 </div>
 
-<script src="data.js?v=20261208"></script>
+<script src="data.js?v=2"></script>
 <script>
 const $ = s => document.querySelector(s);
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/* ---------- one list for cars and bikes ---------- */
+const VEHICLES = CARS.map(c => ({
+    kind:"car", name:c[0], aliases:c[3] || [], seg:PPF_SEGMENTS[c[1]].name,
+    group:(c[1] === "luxury" ? "Luxury" : c[2] === "hatchback" ? "Hatchback"
+          : (c[2] === "sedan" || c[2] === "lux-sedan") ? "Sedan" : "SUV")
+  })).concat(BIKES.map(b => ({
+    kind:"bike", name:b[0], aliases:b[2] || [], seg:BIKE_SEGMENTS[b[1]].name,
+    group:BIKE_SEGMENTS[b[1]].name
+  })));
+const of_ = k => VEHICLES.filter(v => v.kind === k);
 
 /* ---------- search (substring + alias + fuzzy typo tolerance) ---------- */
 function lev(a, b){
@@ -150,9 +188,9 @@ function lev(a, b){
   for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
   return p[n];
 }
-function score(car, q){
+function score(v, q){
   const nq = norm(q); if(!nq) return 0;
-  const names = [car[0], ...car[3]].map(norm);
+  const names = [v.name, ...v.aliases].map(norm);
   let best = 0;
   for(const n of names){
     if(n === nq) best = Math.max(best, 100);
@@ -165,32 +203,43 @@ function score(car, q){
   }
   return best;
 }
+/* search covers cars AND bikes, whichever tab is open */
 function find(q){
-  return CARS.map(c => [score(c,q), c]).filter(x => x[0] > 0).sort((a,b) => b[0]-a[0]).map(x => x[1]);
+  return VEHICLES.map(v => [score(v,q), v]).filter(x => x[0] > 0)
+    .sort((a,b) => b[0]-a[0]).map(x => x[1]);
 }
 
-
-/* ---------- car photos (images/<slug>.jpg|png|webp) ---------- */
+/* ---------- photos (images/<slug>.jpg|png|webp) ---------- */
 const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const NOPIC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190"><rect width="300" height="190" fill="#1a1a21"/><path d="M50 125q2-26 18-32l30-26q9-7 22-7h66q14 0 24 8l36 30 40 8q18 3 20 20v10q0 8-8 8H58q-8 0-8-8z" fill="#34343f"/><circle cx="102" cy="136" r="19" fill="#0b0b0f"/><circle cx="224" cy="136" r="19" fill="#0b0b0f"/></svg>');
-function photo(img, name){
-  const q = (typeof CAR_IMAGES !== "undefined" && CAR_IMAGES[name] ? [CAR_IMAGES[name]] : []).concat(["jpg","png","webp"].map(e => "images/" + slug(name) + "." + e));
-  let i = 0; img.onerror = () => { if(i < q.length) img.src = q[i++]; else { img.onerror = null; img.src = NOPIC; } };
+const NOPIC_BIKE = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190"><rect width="300" height="190" fill="#1a1a21"/><circle cx="82" cy="128" r="30" fill="none" stroke="#0b0b0f" stroke-width="9"/><circle cx="82" cy="128" r="12" fill="#34343f"/><circle cx="218" cy="128" r="30" fill="none" stroke="#0b0b0f" stroke-width="9"/><circle cx="218" cy="128" r="12" fill="#34343f"/><path d="M104 120 L148 92 L192 92 L204 116" fill="none" stroke="#34343f" stroke-width="9" stroke-linecap="round"/><path d="M134 96q24-18 50-14l10 10q-30 8-60 4z" fill="#e11d2e" opacity=".85"/><path d="M196 90 L224 72" fill="none" stroke="#34343f" stroke-width="6" stroke-linecap="round"/></svg>');
+function photo(img, name, kind){
+  const q = (typeof CAR_IMAGES !== "undefined" && CAR_IMAGES[name] ? [CAR_IMAGES[name]] : [])
+    .concat(["jpg","png","webp"].map(e => "images/" + slug(name) + "." + e));
+  let i = 0;
+  img.onerror = () => { if(i < q.length) img.src = q[i++]; else { img.onerror = null; img.src = kind === "bike" ? NOPIC_BIKE : NOPIC; } };
   img.onerror();
 }
-function wirePhotos(root){ root.querySelectorAll("img[data-car]").forEach(im => photo(im, im.dataset.car)); }
+function wirePhotos(root){ root.querySelectorAll("img[data-v]").forEach(im => photo(im, im.dataset.v, im.dataset.k)); }
 
 /* ---------- open the detail page ---------- */
-function open_(c){ location.href = "car.html?car=" + encodeURIComponent(c[0]); }
+function open_(v){
+  if(!v) return;
+  location.href = v.kind === "bike"
+    ? "car.html?bike=" + encodeURIComponent(v.name)
+    : "car.html?car="  + encodeURIComponent(v.name);
+}
+const byName = n => VEHICLES.find(v => v.name === n);
 
+/* ---------- suggestions ---------- */
 const inp = $("#q"), sg = $("#sugg");
 let hits = [], idx = -1;
 function renderSugg(){
   hits = find(inp.value).slice(0, 8); idx = -1;
   if(!inp.value.trim()){ sg.style.display="none"; return; }
   sg.innerHTML = hits.length
-    ? hits.map((c,i) => `<div data-i="${i}"><span class="l"><img data-car="${c[0]}" alt="">${c[0]}</span><small>${PPF_SEGMENTS[c[1]].name}</small></div>`).join("")
-    : `<div style="cursor:default;color:var(--mut)">No match – use "Car not in the list?" below</div>`;
+    ? hits.map((v,i) => `<div data-i="${i}"><span class="l"><img data-v="${v.name}" data-k="${v.kind}" alt="">${v.name}${v.kind === "bike" ? `<span class="kd">Bike</span>` : ""}</span><small>${v.seg}</small></div>`).join("")
+    : `<div style="cursor:default;color:var(--mut)">No match &ndash; use "not in the list?" below</div>`;
   sg.style.display = "block"; wirePhotos(sg);
 }
 inp.addEventListener("input", renderSugg);
@@ -198,51 +247,85 @@ inp.addEventListener("keydown", e => {
   const items = [...sg.querySelectorAll("div[data-i]")];
   if(e.key==="ArrowDown"){ idx=Math.min(idx+1,items.length-1); e.preventDefault(); }
   else if(e.key==="ArrowUp"){ idx=Math.max(idx-1,0); e.preventDefault(); }
-  else if(e.key==="Enter"){ const c = hits[idx<0?0:idx]; if(c) open_(c); return; }
+  else if(e.key==="Enter"){ open_(hits[idx<0?0:idx]); return; }
   items.forEach((el,i)=>el.classList.toggle("on", i===idx));
 });
 sg.addEventListener("click", e => { const d = e.target.closest("[data-i]"); if(d) open_(hits[+d.dataset.i]); });
 document.addEventListener("click", e => { if(!e.target.closest(".search")) sg.style.display="none"; });
 
-/* ---------- popular cars + manual segment picker ---------- */
-const POP = ["Maruti Swift","Maruti Dzire","Honda City","Tata Nexon","Hyundai Creta","Mahindra XUV700","Toyota Fortuner","BMW 3 Series"];
-$("#pgrid").innerHTML = POP.map(n => CARS.find(c => c[0] === n)).filter(Boolean).map(c =>
-  `<button class="pc" data-n="${c[0]}"><div class="ph"><img class="bg" data-car="${c[0]}" alt=""><img class="fg" data-car="${c[0]}" alt="${c[0]}"></div><div class="cap"><div><b>${c[0]}</b><br><small>${PPF_SEGMENTS[c[1]].name}</small></div><i>→</i></div></button>`).join("");
-wirePhotos($("#pgrid"));
-$("#pgrid").addEventListener("click", e => { const b = e.target.closest(".pc"); if(b) open_(CARS.find(c => c[0] === b.dataset.n)); });
-
-/* ---------- browse all cars with category tabs ---------- */
-function groupOf(c){
-  if(c[1] === "luxury") return "Luxury";
-  if(c[2] === "hatchback") return "Hatchback";
-  if(c[2] === "sedan" || c[2] === "lux-sedan") return "Sedan";
-  return "SUV";
+/* ---------- cards ---------- */
+function cardHtml(v, i){
+  return `<button class="pc" data-n="${v.name}" style="animation-delay:${Math.min(i,12)*35}ms">
+    <div class="ph"><img class="bg" data-v="${v.name}" data-k="${v.kind}" alt=""><img class="fg" data-v="${v.name}" data-k="${v.kind}" alt="${v.name}"></div>
+    <div class="cap"><div><b>${v.name}</b><br><small>${v.seg}</small></div><i>&rarr;</i></div></button>`;
 }
+
+/* ---------- mode: cars or bikes ---------- */
+const POP_CAR  = ["Maruti Swift","Maruti Dzire","Honda City","Tata Nexon","Hyundai Creta","Mahindra XUV700","Toyota Fortuner","BMW 3 Series"];
+const POP_BIKE = ["Royal Enfield Classic 350","Honda Activa","Bajaj Pulsar NS200","Yamaha R15","Royal Enfield Himalayan","KTM Duke 390","TVS Apache RTR 160","Kawasaki Ninja 650"];
+const CAR_GROUPS  = ["All","Hatchback","Sedan","SUV","Luxury"];
+const BIKE_GROUPS = ["All", ...Object.values(BIKE_SEGMENTS).map(b => b.name)];
+
+let mode = "car", tab = "All";
+
+function drawPopular(){
+  const names = mode === "car" ? POP_CAR : POP_BIKE;
+  $("#popH").textContent = mode === "car" ? "Popular cars" : "Popular bikes";
+  $("#pgrid").innerHTML = names.map(byName).filter(Boolean).map(cardHtml).join("");
+  wirePhotos($("#pgrid"));
+}
+function drawAll(){
+  const list = of_(mode);
+  const groups = mode === "car" ? CAR_GROUPS : BIKE_GROUPS;
+  $("#allH").textContent = mode === "car" ? "Browse all cars" : "Browse all bikes";
+  $("#tabs").innerHTML = groups.map(g =>
+    `<button class="tab ${g === tab ? "on" : ""}" data-t="${g}">${g}<small>${g === "All" ? list.length : list.filter(v => v.group === g).length}</small></button>`).join("");
+  const show = list.filter(v => tab === "All" || v.group === tab);
+  $("#agrid").innerHTML = show.map(cardHtml).join("");
+  wirePhotos($("#agrid"));
+}
+function drawSeg(){
+  const bike = mode === "bike";
+  $("#segH").textContent   = bike ? "Bike not in the list?" : "Car not in the list?";
+  $("#carSeg").style.display  = bike ? "none" : "flex";
+  $("#bikeSeg").style.display = bike ? "flex" : "none";
+  $("#segHint").textContent = bike
+    ? "Pick the bike segment by hand and we'll open the same detail page."
+    : "Pick the PPF and coating segment by hand and we'll open the same detail page.";
+}
+function setMode(m){
+  mode = m; tab = "All";
+  document.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  drawPopular(); drawAll(); drawSeg();
+}
+$("#modes").addEventListener("click", e => { const b = e.target.closest(".mode"); if(b) setMode(b.dataset.m); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(b){ tab = b.dataset.t; drawAll(); } });
+$("#pgrid").addEventListener("click", e => { const b = e.target.closest(".pc"); if(b) open_(byName(b.dataset.n)); });
+$("#agrid").addEventListener("click", e => { const b = e.target.closest(".pc"); if(b) open_(byName(b.dataset.n)); });
+
+/* ---------- stats + manual segment pickers ---------- */
 $("#stCars").textContent  = CARS.length;
+$("#stBikes").textContent = BIKES.length;
 $("#stFilms").textContent = Object.keys(PPF_PRODUCTS).length;
 $("#stCoat").textContent  = COATING_PACKAGES.length;
 $("#stSvc").textContent   = OTHER_SERVICES.length;
-const GROUPS = ["All","Hatchback","Sedan","SUV","Luxury"];
-let tab = "All";
-function cardHtml(c, i){
-  return `<button class="pc" data-n="${c[0]}" style="animation-delay:${Math.min(i,12)*35}ms"><div class="ph"><img class="bg" data-car="${c[0]}" alt=""><img class="fg" data-car="${c[0]}" alt="${c[0]}"></div><div class="cap"><div><b>${c[0]}</b><br><small>${PPF_SEGMENTS[c[1]].name}</small></div><i>&rarr;</i></div></button>`;
-}
-function drawAll(){
-  $("#tabs").innerHTML = GROUPS.map(g => `<button class="tab ${g === tab ? "on" : ""}" data-t="${g}">${g}<small>${g === "All" ? CARS.length : CARS.filter(c => groupOf(c) === g).length}</small></button>`).join("");
-  const list = CARS.filter(c => tab === "All" || groupOf(c) === tab);
-  $("#agrid").innerHTML = list.map(cardHtml).join(""); wirePhotos($("#agrid"));
-}
-$("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(b){ tab = b.dataset.t; drawAll(); } });
-$("#agrid").addEventListener("click", e => { const b = e.target.closest(".pc"); if(b) open_(CARS.find(c => c[0] === b.dataset.n)); });
-drawAll();
+$("#mCar").textContent    = CARS.length;
+$("#mBike").textContent   = BIKES.length;
+
 $("#cPpf").innerHTML  = Object.entries(PPF_SEGMENTS).map(([k,v]) => `<option value="${k}">PPF: ${v.name}</option>`).join("");
 $("#cCoat").innerHTML = Object.entries(COATING_SEGMENTS).map(([k,v]) => `<option value="${k}">Coating: ${v.name}</option>`).join("");
+$("#cBseg").innerHTML = Object.entries(BIKE_SEGMENTS).map(([k,v]) => `<option value="${k}">Bike: ${v.name}</option>`).join("");
 $("#cGo").onclick = () => {
-  const name = inp.value.trim() || "Custom car";
   location.href = "car.html?ppf=" + encodeURIComponent($("#cPpf").value)
     + "&coat=" + encodeURIComponent($("#cCoat").value)
-    + "&name=" + encodeURIComponent(name);
+    + "&name=" + encodeURIComponent(inp.value.trim() || "Custom car");
 };
+$("#bGo").onclick = () => {
+  location.href = "car.html?bseg=" + encodeURIComponent($("#cBseg").value)
+    + "&name=" + encodeURIComponent(inp.value.trim() || "Custom bike");
+};
+
+setMode("car");
 </script>
 </body>
 </html>

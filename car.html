@@ -405,7 +405,7 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="back" href="index.html">&larr; Search another car</a>
+    <a class="back" href="index.html">&larr; Search another vehicle</a>
     <a class="brand" href="index.html" aria-label="Detailing Devils home"><img src="images/logo.png" alt="Detailing Devils"><small>Prime Studio &middot; Pune, Wakad</small></a>
   </div>
 
@@ -428,8 +428,8 @@
   </div>
 </div></div>
 
-<script src="data.js?v=20261208"></script>
-<script src="details.js?v=20261208"></script>
+<script src="data.js?v=2"></script>
+<script src="details.js?v=2"></script>
 <script>
 const $ = s => document.querySelector(s);
 const inr = n => "₹" + Number(Math.round(n)).toLocaleString("en-IN");
@@ -472,6 +472,35 @@ const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
       text-anchor="middle" letter-spacing="3">ADD A PHOTO TO THE images/ FOLDER</text>
   </svg>`);
 
+const BIKE_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+    <defs>
+      <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2a1018"/><stop offset="55%" stop-color="#16121c"/><stop offset="1" stop-color="#0d0d12"/>
+      </linearGradient>
+      <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a4a58"/><stop offset="1" stop-color="#23232c"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="500" fill="url(#bg2)"/>
+    <ellipse cx="600" cy="412" rx="350" ry="30" fill="#000" opacity=".45"/>
+    <circle cx="350" cy="350" r="92" fill="none" stroke="#0a0a0e" stroke-width="26"/>
+    <circle cx="350" cy="350" r="40" fill="#3a3a46"/>
+    <circle cx="860" cy="350" r="92" fill="none" stroke="#0a0a0e" stroke-width="26"/>
+    <circle cx="860" cy="350" r="40" fill="#3a3a46"/>
+    <path d="M420 330 L560 250 L700 250 L800 320" fill="none" stroke="url(#bk)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M560 250 L520 340" fill="none" stroke="#2c2c36" stroke-width="18" stroke-linecap="round"/>
+    <path d="M700 250 L760 340" fill="none" stroke="#2c2c36" stroke-width="18" stroke-linecap="round"/>
+    <path d="M520 262 q70-54 150-40 l30 28 q-90 26-180 12z" fill="#e11d2e" opacity=".9"/>
+    <path d="M700 250 q60-6 92 10 l-6 26 q-46-16-92-10z" fill="#11111a"/>
+    <path d="M770 236 L866 180" fill="none" stroke="#3a3a46" stroke-width="14" stroke-linecap="round"/>
+    <path d="M840 176 l56 10" fill="none" stroke="#3a3a46" stroke-width="12" stroke-linecap="round"/>
+    <path d="M866 180 L900 300" fill="none" stroke="#2c2c36" stroke-width="16" stroke-linecap="round"/>
+    <text x="600" y="470" font-family="system-ui,sans-serif" font-size="19" fill="#6f6f7b"
+      text-anchor="middle" letter-spacing="3">ADD A PHOTO TO THE images/ FOLDER</text>
+  </svg>`);
+const fallbackArt = () => (cur && cur.bike ? BIKE_FALLBACK : FALLBACK);
+
 function imageCandidates(name){
   const out = [];
   if(typeof CAR_IMAGES !== "undefined" && CAR_IMAGES[name]) out.push(CAR_IMAGES[name]);
@@ -490,19 +519,31 @@ function loadHero(img, name){
   let i = 0;
   const next = () => {
     if(i >= q.length){
-      img.onerror = null; heroSrc = FALLBACK; heroIsFallback = true;
-      img.src = FALLBACK; sync(); badge(true); return;
+      img.onerror = null; heroSrc = fallbackArt(); heroIsFallback = true;
+      img.src = heroSrc; sync(); badge(true); return;
     }
     img.src = q[i++];
   };
   img.onerror = next;
-  img.onload = () => { if(img.src !== FALLBACK){ heroSrc = img.src; heroIsFallback = false; sync(); badge(false); } };
+  img.onload = () => { if(img.src !== FALLBACK && img.src !== BIKE_FALLBACK){ heroSrc = img.src; heroIsFallback = false; sync(); badge(false); } };
   next();
 }
 
 /* ---------- which car? read it off the URL ---------- */
 const P = new URLSearchParams(location.search);
 (function route(){
+  /* ---- bike mode ---- */
+  const wantBike = P.get("bike");
+  if(wantBike){
+    const hit = BIKES.find(b => norm(b[0]) === norm(wantBike)) ||
+                BIKES.find(b => [b[0], ...b[2]].some(n => norm(n) === norm(wantBike)));
+    if(hit){ cur = { name:hit[0], bike:true, bseg:hit[1] }; return; }
+  }
+  const bseg = P.get("bseg");
+  if(BIKE_SEGMENTS[bseg]){
+    cur = { name: P.get("name") || "Custom bike", bike:true, bseg, custom:true }; return;
+  }
+
   const want = P.get("car");
   if(want){
     const hit = CARS.find(c => norm(c[0]) === norm(want)) ||
@@ -534,7 +575,7 @@ function boot(){
   }
   if(!cur){
     $("#page").innerHTML = `<div class="sechead"><h2>Not found</h2><h3>We couldn't match that car</h3>
-      <p>"${esc(P.get("car") || "")}" isn't in the car list. Go back and search again, or use
+      <p>"${esc(P.get("car") || "")}" isn't in the car or bike list. Go back and search again, or use
       <b>"Car not in the list?"</b> to pick the segments by hand.</p></div>
       <div class="act" style="border:0"><a href="index.html"><button>Back to search</button></a></div>`;
     return;
@@ -551,8 +592,25 @@ function basePriceOf(s){
   return s.price[cur.ppf] ?? null;
 }
 function build(){
-  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
   items = [];
+
+  /* ---- bike mode: only two-wheeler work, no car segments at all ---- */
+  if(cur.bike){
+    OTHER_SERVICES.filter(sv => sv.cat === "bike").forEach(sv => {
+      const d = SERVICE_DETAILS[sv.name] || {};
+      items.push({
+        group:"other", cat:"bike", key:"svc-" + slug(sv.name), scope:"bike:" + slug(sv.name),
+        name:sv.name, type:"Bike & Motorcycle", base:null,
+        lead:d.tagline, confirm:!!sv.confirm,
+        specs:[["Duration", d.duration], ["Warranty / durability", d.warranty],
+               ["Segment", BIKE_SEGMENTS[cur.bseg] ? BIKE_SEGMENTS[cur.bseg].name : null]],
+        includes:d.includes, covers:d.covers, benefits:d.benefits, notes:d.notes
+      });
+    });
+    return;
+  }
+
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
 
   /* ---- 01 Paint protection film (every finish, not just gloss) ---- */
   Object.keys(PPF_PRODUCTS).forEach(k => {
@@ -660,6 +718,13 @@ function chip(o){
   return `<button class="ct sv" data-go="${o.key}"><b>${esc(o.name)}</b><em class="${p == null ? "ask" : ""}">${p == null ? "On request" : inr(p)}</em></button>`;
 }
 function quickHtml(){
+  if(cur.bike){
+    return `<div class="quick">
+      <h2>Quick pick</h2><p>Every two-wheeler service this studio offers – tap one to jump to its full details.</p>
+      <div class="qlab">01 · Bike &amp; motorcycle</div>
+      <div class="cgrid">${inCat("bike").map(chip).join("")}</div>
+    </div>`;
+  }
   const films = inCat("ppf").filter(o => ppfPick === "all" || o.pgroup === ppfPick);
   const filmTiles = films.map(o => `<button class="qt ${o.top ? "rec" : ""}" data-go="${o.key}">
       <div class="yr">${o.years && o.years !== "-"
@@ -700,6 +765,12 @@ function goTo(key){
 /* ---------- page ---------- */
 /* every section on the page, in order – used for the nav, the body and the spy */
 function sections(){
+  if(cur.bike){
+    const bs = BIKE_SEGMENTS[cur.bseg];
+    return [{ id:"bike", num:"01", name:"Bike &amp; Motorcycle Services",
+      lead:`Two-wheeler work for a <b>${esc(bs ? bs.name : "bike")}</b>. Bikes are not priced off the car segments – bodywork, fairing count and tank size decide the job, so every bike is quoted after inspection.`,
+      cards:inCat("bike") }];
+  }
   const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
   const out = [
     { id:"ppf", num:"01", name:"Paint Protection Film",
@@ -719,6 +790,7 @@ function sections(){
 function render(){
   const keep = window.scrollY;
   const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const bikeSeg = BIKE_SEGMENTS[cur.bseg];
   const secs = sections();
   const nServices = items.filter(o => o.group === "other").length;
 
@@ -739,16 +811,22 @@ function render(){
         <span class="shot" id="shot" style="display:none">Illustration \u2013 no photo yet</span>
       </div>
       <div class="herotext">
-        <div class="eyebrow">Price &amp; service details</div>
+        <div class="eyebrow">${cur.bike ? "Bike price &amp; service details" : "Price &amp; service details"}</div>
         <h1>${esc(cur.name)}</h1>
         <div class="tags">
-          <span class="tag">PPF \u00b7 ${esc(ppfSeg.name)}</span>
-          <span class="tag">Coating \u00b7 ${esc(coatSeg.name)}</span>
+          ${cur.bike
+            ? `<span class="tag">Bike \u00b7 ${esc(bikeSeg ? bikeSeg.name : "Two-wheeler")}</span>`
+            : `<span class="tag">PPF \u00b7 ${esc(ppfSeg.name)}</span>
+               <span class="tag">Coating \u00b7 ${esc(coatSeg.name)}</span>`}
         </div>
         <div class="herostats">
-          <div><b>${inCat("ppf").length}</b><span>Films</span></div>
-          <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
-          <div><b>${nServices}</b><span>Services</span></div>
+          ${cur.bike
+            ? `<div><b>${nServices}</b><span>Services</span></div>
+               <div><b>5</b><span>Free washes</span></div>
+               <div><b>2</b><span>PPF options</span></div>`
+            : `<div><b>${inCat("ppf").length}</b><span>Films</span></div>
+               <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
+               <div><b>${nServices}</b><span>Services</span></div>`}
         </div>
       </div>
     </div>
@@ -827,16 +905,23 @@ function specVal(o, label){
 function qBlock(title, html){ return html ? `<div class="qb"><h5>${title}</h5>${html}</div>` : ""; }
 
 /* free add-ons that go out with every quotation */
-const FREEBIES = [
+const FREEBIES_CAR = [
   {n:"2",  t:"Premium Wash",            d:"Two full premium washes, on us"},
   {n:"1",  t:"Interior Detailing",      d:"Complete interior detail \u00b7 redeem anytime"},
   {n:"\u2605", t:"Interior PPF",        d:"Interior film protection \u2013 free of cost"}
 ];
+/* Bikes get a different card: five washes, claimable whenever they like. */
+const FREEBIES_BIKE = [
+  {n:"5", t:"Premium Bike Wash", d:"Five premium washes \u00b7 claim any time, no expiry"}
+];
+const freebies = () => (cur && cur.bike ? FREEBIES_BIKE : FREEBIES_CAR);
 
 function buildQuoteSheet(){
   const c = chosen();
   const photo = heroSrc || FALLBACK;
   const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const bikeSeg = BIKE_SEGMENTS[cur.bseg];
+  const FB = freebies();
   const dt = new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"});
   const ref = "DD-" + String(Date.now()).slice(-6);
 
@@ -872,7 +957,7 @@ function buildQuoteSheet(){
 
   const freeHtml = `<div class="qfree">
     <div class="qfh"><span class="gift">\u2726</span><b>COMPLIMENTARY WITH THIS QUOTATION</b><small>No extra charge</small></div>
-    <div class="qfg">${FREEBIES.map(f => `<div class="qf"><span class="tag">FREE</span>
+    <div class="qfg" style="grid-template-columns:repeat(${Math.min(FB.length, 3)},1fr)">${FB.map(f => `<div class="qf"><span class="tag">FREE</span>
       <b>${f.n}</b><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></div>`).join("")}</div>
   </div>`;
 
@@ -888,8 +973,10 @@ function buildQuoteSheet(){
         <div class="qeyeb">PREPARED FOR</div>
         <h1>${esc(cur.name)}</h1>
         <div class="qchips">
-          <span><i>PPF</i> ${esc(ppfSeg.name)}</span><span><i>Coating</i> ${esc(coatSeg.name)}</span>
-          <span><i>Services</i> ${c.length}</span><span><i>Free add-ons</i> ${FREEBIES.length}</span>
+          ${cur.bike
+            ? `<span><i>Bike</i> ${esc(bikeSeg ? bikeSeg.name : "Two-wheeler")}</span>`
+            : `<span><i>PPF</i> ${esc(ppfSeg.name)}</span><span><i>Coating</i> ${esc(coatSeg.name)}</span>`}
+          <span><i>Services</i> ${c.length}</span><span><i>Free add-ons</i> ${FB.length}</span>
         </div>
       </div>
     </div>
@@ -898,7 +985,7 @@ function buildQuoteSheet(){
     ${freeHtml}
 
     <div class="qtot">
-      <div class="ql"><b>Grand Total</b><small>${c.length} service${c.length > 1 ? "s" : ""} \u00b7 ${FREEBIES.length} complimentary add-ons included</small></div>
+      <div class="ql"><b>Grand Total</b><small>${c.length} service${c.length > 1 ? "s" : ""} \u00b7 ${FB.length} complimentary add-on${FB.length > 1 ? "s" : ""} included</small></div>
       <div class="qr"><b>${inr(total())}</b><small>ALL INCLUSIVE</small></div>
     </div>
 

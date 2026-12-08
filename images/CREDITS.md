@@ -57,3 +57,36 @@ Car photos are from Wikimedia Commons under free licences (mostly CC BY / CC BY-
 | toyota-innova-crysta.jpg | Toyota Innova Crysta 2.4 Z side.jpg | Premnath Kudva | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_side.jpg |
 | volkswagen-taigun.jpg | 2020 Volkswagen Taigun Side View.jpg | DailyRevs | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Taigun_Side_View.jpg |
 | volkswagen-virtus.jpg | 2023 Volkswagen Virtus Topline front 20230520.jpg | Dairokkan9 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Virtus_Topline_front_20230520.jpg |
+
+## Bike photos
+
+Bike photos are from Wikimedia Commons under free licences, fetched the same way as the car photos. Bikes without a file here (Honda Shine, TVS Apache RTR 160) show the built-in bike illustration.
+
+| File | Commons title | Author | Licence | Source |
+| --- | --- | --- | --- | --- |
+| bajaj-pulsar-125.jpg | Bajaj pulsar NS 125.jpg | Kolomoiskii | CC0 | https://commons.wikimedia.org/wiki/File:Bajaj_pulsar_NS_125.jpg |
+| bajaj-pulsar-ns200.jpg | Moscow, Bajaj Pulsar NS200 red, Oct 2026 01.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Bajaj_Pulsar_NS200_red,_Oct_2026_01.jpg |
+| bmw-g-310-r.jpg | BMW G 310 R - Akrapovič.jpg | Cjp24 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:BMW_G_310_R_-_Akrapovi%C4%8D.jpg |
+| ducati-panigale.jpg | Ducati 1199 Panigale S.jpg | https://www.flickr.com/photos/klausnahr/ | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Ducati_1199_Panigale_S.jpg |
+| harley-davidson-x440.jpg | Harley-Davidson X440T.jpg | 802xr | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Harley-Davidson_X440T.jpg |
+| hero-splendor-plus.jpg | Hero Honda Splendor Plus 2004 Model.jpg | Sonachalam 2k Ramalingame | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hero_Honda_Splendor_Plus_2004_Model.jpg |
+| hero-xpulse-200.jpg | Hero Xpulse 200 4V Pro.jpg | MotorideSA | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hero_Xpulse_200_4V_Pro.jpg |
+| honda-activa.jpg | New Honda Activa Scooter at Kommadi.JPG | Adityamadhav83 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:New_Honda_Activa_Scooter_at_Kommadi.JPG |
+| honda-cb350.jpg | Gold 1972 Honda CB350 twin right.jpg | Nicolas Will from Brooklyn, US o A | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Gold_1972_Honda_CB350_twin_right.jpg |
+| honda-hornet-2-0.jpg | 2017 Honda CB Hornet 160R - Howrah 20170610103542.jpg | BiswarupGanguly | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:2017_Honda_CB_Hornet_160R_-_Howrah_20170610103542.jpg |
+| jawa-42.jpg | Jawa 42 bike - Classic Legends.jpg | SirTragedy | CC0 | https://commons.wikimedia.org/wiki/File:Jawa_42_bike_-_Classic_Legends.jpg |
+| kawasaki-ninja-650.jpg | Kawasaki Ninja650.jpg | Tokumeigakarinoaoshima | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja650.jpg |
+| kawasaki-ninja-zx-10r.jpg | Kawasaki Ninja ZX-10R - Flickr - exfordy.jpg | Brian Snelson from Hockley, Essex, England | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-10R_-_Flickr_-_exfordy.jpg |
+| ktm-adventure-390.jpg | KTM 390 Adventure R 2027.jpg | 802xr | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:KTM_390_Adventure_R_2027.jpg |
+| ktm-duke-390.jpg | KTM Duke 390-01.jpg | Priwo | Public domain | https://commons.wikimedia.org/wiki/File:KTM_Duke_390-01.jpg |
+| royal-enfield-bullet-350.jpg | 1977 Royal Enfield Bullet 350 cc.JPG | Dennis Bratland | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1977_Royal_Enfield_Bullet_350_cc.JPG |
+| royal-enfield-classic-350.jpg | Royal Enfield Classic 350 SideView.JPG | Tirthrajnbarot | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350_SideView.JPG |
+| royal-enfield-himalayan.jpg | A tribute to the 'Royal Enfield Himalayan'.jpg | lensnmatter | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:A_tribute_to_the_%27Royal_Enfield_Himalayan%27.jpg |
+| royal-enfield-hunter-350.jpg | Royal Enfield Hunter 350 Rebel balck.png | Pintu dasaundhi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Royal_Enfield_Hunter_350_Rebel_balck.png |
+| royal-enfield-interceptor-650.jpg | Wien Royal Enfield Interceptor 650.jpg | Andrzej Otrębski | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wien_Royal_Enfield_Interceptor_650.jpg |
+| royal-enfield-meteor-350.jpg | The All New Royal Enfield Meteor 350.jpg | Alok | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_All_New_Royal_Enfield_Meteor_350.jpg |
+| suzuki-access-125.jpg | Suzuki access 125.jpg | Pooja0709 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Suzuki_access_125.jpg |
+| triumph-speed-400.jpg | Triumph Speed 400.jpg | Corvettec6r | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Triumph_Speed_400.jpg |
+| tvs-jupiter.jpg | TVS Jupiter Scooter.jpg | SnapMeUp | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:TVS_Jupiter_Scooter.jpg |
+| yamaha-mt-15.jpg | Yamaha Xabre 150.JPG | 69PAULWALKER69 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Yamaha_Xabre_150.JPG |
+| yamaha-r15.jpg | Yamaha YZF-R15.jpg | Rikita | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R15.jpg |
