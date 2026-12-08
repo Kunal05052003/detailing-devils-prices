@@ -500,6 +500,17 @@ const SERVICE_DETAILS = {
     benefits: ["No stone cracks in the lamp", "Visor stays clear", "Stops UV yellowing", "Cheap compared to a new lamp"],
     notes: ["A deeply scratched visor should be replaced, not filmed. Inspect first.", "Confirm with Head Office."]
   },
+  "Bike PPF – Matte (Haze)": {
+    tagline: "Turns a gloss bike into a factory-look matte finish, and protects the paint while it does it.",
+    duration: "1-2 days", warranty: "5 Year Warranty",
+    includes: ["Panel decontamination and degrease", "Gloss correction underneath where needed",
+               "Computer-cut Haze film on tank, fairings and fenders", "Knee-grip and tank-side coverage",
+               "Edge wrapping and tucking", "Curing inspection", "Matte-safe aftercare briefing"],
+    benefits: ["Matte look without a repaint", "5 year film warranty", "Stone-chip protection", "Fully reversible - peel it off later"],
+    notes: ["Matte film cannot be polished. Scuffs are replaced panel-wise, not buffed out.",
+            "Only matte-safe shampoo. No wax, no polish, no automatic wash.",
+            "PRICED AFTER INSPECTION - panel count and fairing shape decide the price. Confirm with Head Office."]
+  },
   "Bike Scratch Removal & Paint Correction": {
     tagline: "Machine correction on bike bodywork - for scratches still inside the clear coat.",
     duration: "3-5 hrs", warranty: "-",

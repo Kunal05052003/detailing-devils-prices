@@ -177,6 +177,7 @@ const OTHER_SERVICES = [
   { name: "Bike Graphene Coating", cat: "bike", price: null, confirm: true },
   { name: "Bike PPF – Tank & Fairing", cat: "bike", price: null, confirm: true },
   { name: "Bike PPF – Full Body", cat: "bike", price: null, confirm: true },
+  { name: "Bike PPF – Matte (Haze)", cat: "bike", price: null, confirm: true },
   { name: "Bike Scratch Removal & Paint Correction", cat: "bike", price: null, confirm: true },
   { name: "Bike Premium Wash", cat: "bike", price: null, confirm: true },
   { name: "Bike Head Light & Visor PPF", cat: "bike", price: null, confirm: true }
@@ -218,6 +219,7 @@ const BIKES = [
   ["Royal Enfield Bullet 350", "cruiser", ["bullet"]],
   ["Royal Enfield Meteor 350", "cruiser", ["meteor"]],
   ["Royal Enfield Hunter 350", "cruiser", ["hunter"]],
+  ["Royal Enfield Guerrilla 450", "cruiser", ["guerrilla", "gorilla", "guerilla"]],
   ["Jawa 42", "cruiser", ["jawa"]],
   ["Honda CB350", "cruiser", ["cb350", "hness", "h'ness"]],
   // Adventure & tourer
@@ -293,6 +295,8 @@ const CARS = [
   ["Toyota Fortuner", "large-suv", "suv", ["fortuner"], "?"],
   ["Toyota Innova Crysta", "large-suv", "suv", ["innova", "crysta"], "?"],
   ["Mahindra Scorpio N", "large-suv", "suv", ["scorpio"], "?"],
+  ["Mahindra Thar", "mid-suv", "suv", ["thar"], "?"],
+  ["Mahindra Thar Roxx", "large-suv", "suv", ["thar roxx", "roxx"], "?"],
   ["MG Hector", "large-suv", "suv", ["hector"], "?"],
   // Luxury / performance
   ["BMW 3 Series", "luxury", "lux-sedan", ["bmw 3", "320", "330"]],

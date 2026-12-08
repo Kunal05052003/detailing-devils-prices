@@ -20,6 +20,8 @@ Car photos are from Wikimedia Commons under free licences (mostly CC BY / CC BY-
 | kia-seltos.jpg | Kia Seltos (SP3) IMG 7812.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kia_Seltos_(SP3)_IMG_7812.jpg |
 | kia-sonet.jpg | Kia Sonet IMG001.jpg | Zotyefan | CC0 | https://commons.wikimedia.org/wiki/File:Kia_Sonet_IMG001.jpg |
 | lamborghini-ferrari-exotic.jpg | Lamborghini Huracan Performante, IAA 2017, Frankfurt (1Y7A2827).jpg | Matti Blume | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lamborghini_Huracan_Performante,_IAA_2017,_Frankfurt_(1Y7A2827).jpg |
+| mahindra-thar-roxx.jpg | Mahindra Thar ROXX on dirt.jpg | The Drivers Hub | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Mahindra_Thar_ROXX_on_dirt.jpg |
+| mahindra-thar.jpg | Mahindra Thar in dark red.jpg | Arjun Mohan | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Mahindra_Thar_in_dark_red.jpg |
 | mahindra-xuv-3xo.jpg | 2025 Mahindra XUV 3XO AX7L rear.jpg | LuvsMG481 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2025_Mahindra_XUV_3XO_AX7L_rear.jpg |
 | mahindra-xuv700.jpg | 2023 Mahindra XUV700 AX7L rear.jpg | LuvsMG481 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Mahindra_XUV700_AX7L_rear.jpg |
 | maruti-alto-k10.jpg | Suzuki Alto K10 GLX 2015.jpg | RL GNZLZ from Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Suzuki_Alto_K10_GLX_2015.jpg |
@@ -81,6 +83,7 @@ Bike photos are from Wikimedia Commons under free licences, fetched the same way
 | ktm-duke-390.jpg | KTM Duke 390-01.jpg | Priwo | Public domain | https://commons.wikimedia.org/wiki/File:KTM_Duke_390-01.jpg |
 | royal-enfield-bullet-350.jpg | 1977 Royal Enfield Bullet 350 cc.JPG | Dennis Bratland | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1977_Royal_Enfield_Bullet_350_cc.JPG |
 | royal-enfield-classic-350.jpg | Royal Enfield Classic 350 SideView.JPG | Tirthrajnbarot | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350_SideView.JPG |
+| royal-enfield-guerrilla-450.jpg | Moscow, Royal Enfield Guerrilla 450, July 2026 02-1.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Royal_Enfield_Guerrilla_450,_July_2026_02-1.jpg |
 | royal-enfield-himalayan.jpg | A tribute to the 'Royal Enfield Himalayan'.jpg | lensnmatter | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:A_tribute_to_the_%27Royal_Enfield_Himalayan%27.jpg |
 | royal-enfield-hunter-350.jpg | Royal Enfield Hunter 350 Rebel balck.png | Pintu dasaundhi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Royal_Enfield_Hunter_350_Rebel_balck.png |
 | royal-enfield-interceptor-650.jpg | Wien Royal Enfield Interceptor 650.jpg | Andrzej Otrębski | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wien_Royal_Enfield_Interceptor_650.jpg |

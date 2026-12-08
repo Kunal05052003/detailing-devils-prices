@@ -428,8 +428,8 @@
   </div>
 </div></div>
 
-<script src="data.js?v=2"></script>
-<script src="details.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="details.js?v=3"></script>
 <script>
 const $ = s => document.querySelector(s);
 const inr = n => "₹" + Number(Math.round(n)).toLocaleString("en-IN");
@@ -823,7 +823,7 @@ function render(){
           ${cur.bike
             ? `<div><b>${nServices}</b><span>Services</span></div>
                <div><b>5</b><span>Free washes</span></div>
-               <div><b>2</b><span>PPF options</span></div>`
+               <div><b>${items.filter(o => /PPF/i.test(o.name)).length}</b><span>PPF options</span></div>`
             : `<div><b>${inCat("ppf").length}</b><span>Films</span></div>
                <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
                <div><b>${nServices}</b><span>Services</span></div>`}
