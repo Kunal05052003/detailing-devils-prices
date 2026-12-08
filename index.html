@@ -111,8 +111,8 @@
     <div class="studio">Prime Studio &middot; Pune, Wakad</div>
     <h1 class="vh">Detailing Devils</h1>
     <div class="kicker">Car Price Finder</div>
-    <p class="sub">Search any car &rarr; see PPF, ceramic &amp; graphene coating and service prices in one tap</p>
-    <div class="stats"><div><b id="stCars">0</b><span>Cars</span></div><div><b>2</b><span>PPF grades</span></div><div><b>4</b><span>Coatings</span></div><div><b>13</b><span>Services</span></div></div>
+    <p class="sub">Search any car &rarr; every PPF finish, ceramic &amp; graphene coating, detailing, scratch &amp; dent and bike service in one tap</p>
+    <div class="stats"><div><b id="stCars">0</b><span>Cars</span></div><div><b id="stFilms">0</b><span>PPF films</span></div><div><b id="stCoat">0</b><span>Coatings</span></div><div><b id="stSvc">0</b><span>Services</span></div></div>
   </header>
 
   <div class="search">
@@ -218,7 +218,10 @@ function groupOf(c){
   if(c[2] === "sedan" || c[2] === "lux-sedan") return "Sedan";
   return "SUV";
 }
-$("#stCars").textContent = CARS.length;
+$("#stCars").textContent  = CARS.length;
+$("#stFilms").textContent = Object.keys(PPF_PRODUCTS).length;
+$("#stCoat").textContent  = COATING_PACKAGES.length;
+$("#stSvc").textContent   = OTHER_SERVICES.length;
 const GROUPS = ["All","Hatchback","Sedan","SUV","Luxury"];
 let tab = "All";
 function cardHtml(c, i){

@@ -233,6 +233,66 @@
     .pricebox{text-align:left;min-width:0} .editrow{justify-content:flex-start}
     .big{font-size:27px} .herotext{padding:20px 18px}
   }
+  /* ---------- confirm badge + finish filter chips ---------- */
+  .cfm{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;color:var(--gold);background:#f0b4291a;border:1px solid #f0b42955;
+    padding:3px 10px;border-radius:30px}
+  .fchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .fchips.tight{margin:14px 0 0}
+  .fch{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1px solid var(--line);
+    color:#d4d4dc;padding:7px 14px;border-radius:30px;font-size:12.5px;font-weight:700;transition:.18s}
+  .fch:hover{border-color:var(--red);color:#fff}
+  .fch.on{background:linear-gradient(135deg,var(--red),#c01024);border-color:var(--red);color:#fff}
+  .qt{text-align:left}
+  .qt .yr{font-size:26px}
+  .qt .yr .sp{font-size:18px;letter-spacing:-.3px;color:var(--gold)}
+  .qt .nm{min-height:34px}
+  .jump{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{white-space:nowrap;flex:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .wrap{padding:0 14px 150px}
+    .sechead h3{font-size:clamp(20px,5vw,26px)}
+    .svc{padding:18px}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 12px 160px}
+    .topbar{padding:12px 0 10px}
+    .brand img{height:34px}
+    .svc{padding:15px;border-radius:14px;margin-bottom:12px}
+    .svchead{flex-direction:column;gap:10px}
+    .svchead h4{font-size:18px}
+    .pricebox{text-align:left;min-width:0;width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+    .pricebox .plab{margin-top:0}
+    .editrow{justify-content:flex-start;width:100%}
+    .big{font-size:26px}
+    .specs{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+    .spec{padding:9px 11px}
+    .spec span{font-size:13.5px}
+    .cols{gap:16px;margin-top:16px}
+    .block li{font-size:13.5px}
+    .quick{padding:16px;border-radius:16px}
+    .qgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+    .qt{padding:13px 14px}
+    .cgrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+    .herostats div{min-width:0;padding:8px 10px}
+    .herostats b{font-size:18px}
+    .act{gap:9px}
+    button{padding:10px 16px;font-size:13.5px}
+    .bar{padding:10px 12px}
+    .bar .in{gap:8px}
+    .tot b{font-size:19px}
+    .btns{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .btns button{padding:10px 8px;font-size:12.5px;text-align:center}
+    .totop{bottom:122px;right:12px;width:40px;height:40px}
+  }
+  @media (max-width:400px){
+    .qgrid,.cgrid{grid-template-columns:1fr 1fr}
+    .big{font-size:23px}
+  }
+
   /* ---------- one-page quotation sheet ---------- */
   #qsheet{font-family:inherit;color:#14141a;background:#fff;width:190mm;transform-origin:top left;
     --ink:#14141a;--mut:#6c6c7a;--mut2:#9a9aa8;--ln:#e4e4ec;--acc:#e11d2e}
@@ -381,7 +441,7 @@ let cur = null;            // {name, ppf, coat, unsure}
 let items = [];            // every rendered service: {key, scope, name, price, ...}
 const sel = new Set();     // selected keys
 let editing = null;        // key currently being edited
-let ppfPick = "both";      // "both" | "lite" | "pro"  (which PPF warranty to show)
+let ppfPick = "all";       // which PPF finish group the page is filtered to
 
 /* ---------- custom prices (saved in this browser) ---------- */
 const STORE = "dd_price_overrides";
@@ -480,48 +540,56 @@ function build(){
   const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
   items = [];
 
-  ["lite", "pro"].forEach(k => {
+  /* ---- 01 Paint protection film (every finish, not just gloss) ---- */
+  Object.keys(PPF_PRODUCTS).forEach(k => {
     const p = PPF_PRODUCTS[k], d = PPF_DETAILS[k] || {};
     items.push({
-      group:"ppf", key:"ppf-" + k, scope:`ppf:${cur.ppf}:${k}`,
-      name:p.name, type:"Paint Protection Film · " + (d.finish || "Gloss"),
-      base:ppfSeg[k], lead:d.tagline, top:k === "pro",
+      group:"ppf", cat:"ppf", key:"ppf-" + k, scope:`ppf:${cur.ppf}:${k}`,
+      name:p.name, type:"Paint Protection Film \u00b7 " + (d.finish || "Gloss"),
+      base: p.seg ? ppfSeg[p.seg] : null,
+      lead:d.tagline, top:!!p.top, confirm:!!p.confirm, pgroup:p.group || "gloss", years:p.years,
       specs:[["Warranty", p.warranty], ["Thickness", p.thickness], ["Finish", d.finish],
-             ["Film type", d.film], ["Self-healing", d.selfHeal], ["Turnaround", d.turnaround],
-             ["Segment", ppfSeg.name]],
-      includes:d.includes, covers:d.covers, notes:d.notes
+             ["Coverage", d.coverage], ["Film type", d.film], ["Self-healing", d.selfHeal],
+             ["Turnaround", d.turnaround],
+             ["Segment", p.seg ? ppfSeg.name : "Not segment-priced"]],
+      includes:d.includes, covers:d.covers, benefits:d.benefits, notes:d.notes
     });
   });
 
+  /* ---- 02 Coatings ---- */
   COATING_PACKAGES.forEach((p, i) => {
     const d = COATING_DETAILS[p.name] || {};
     items.push({
-      group:"coat", key:"coat-" + i, scope:`coat:${cur.coat}:${i}`,
+      group:"coat", cat:"coat", key:"coat-" + i, scope:`coat:${cur.coat}:${i}`,
       name:p.name, type:p.type, base:coatSeg.prices[i], lead:d.tagline, top:!!p.top,
       specs:[["Warranty", p.warranty], ["Hardness", d.hardness], ["Layers", d.layers],
              ["Turnaround", d.turnaround], ["Segment", coatSeg.name]],
       includes:d.includes, covers:p.covers, benefits:d.benefits, aftercare:d.aftercare,
-      notes:["Glass, wheel and tyre coatings last 3–9 months – re-application is recommended and charged separately."]
+      notes:["Glass, wheel and tyre coatings last 3\u20139 months \u2013 re-application is recommended and charged separately."]
     });
   });
 
-  OTHER_SERVICES.forEach((s, i) => {
-    const d = SERVICE_DETAILS[s.name] || {};
+  /* ---- 03+ everything else, filed under its own section ---- */
+  OTHER_SERVICES.forEach(sv => {
+    const d = SERVICE_DETAILS[sv.name] || {};
+    const cat = SERVICE_CATS.find(c => c.id === sv.cat);
     items.push({
-      group:"other", key:"svc-" + i, scope:`svc:${i}`,
-      name:s.name, type:"Studio Service", base:basePriceOf(s), lead:d.tagline,
+      group:"other", cat:sv.cat || "wash", key:"svc-" + slug(sv.name), scope:"svc:" + slug(sv.name),
+      name:sv.name, type:(cat ? cat.name : "Studio Service"), base:basePriceOf(sv),
+      lead:d.tagline, confirm:!!sv.confirm,
       specs:[["Duration", d.duration], ["Warranty / durability", d.warranty]],
-      includes:d.includes
+      includes:d.includes, covers:d.covers, benefits:d.benefits, notes:d.notes
     });
   });
 }
 const priceOf = o => (o.scope in OV ? OV[o.scope] : o.base);
+const inCat = id => items.filter(o => o.cat === id);
 
 /* ---------- html bits ---------- */
 function list(a){ return `<ul>${a.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`; }
 function pills(a){ return `<div class="pills">${a.map(i => `<span>${esc(i)}</span>`).join("")}</div>`; }
 function specs(p){
-  const rows = p.filter(x => x[1] && x[1] !== "-" && x[1] !== "—");
+  const rows = p.filter(x => x[1] && x[1] !== "-" && x[1] !== "\u2014");
   return rows.length ? `<div class="specs">${rows.map(x =>
     `<div class="spec"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : "";
 }
@@ -529,7 +597,7 @@ function priceBox(o){
   const p = priceOf(o);
   if(editing === o.key){
     return `<div class="pricebox"><div class="plab">Set the price</div>
-      <div class="editrow"><span class="rupee">₹</span>
+      <div class="editrow"><span class="rupee">\u20b9</span>
         <input type="number" min="0" step="500" value="${p ?? ""}" data-in="${o.key}" placeholder="0">
       </div>
       <div class="editrow">
@@ -540,7 +608,7 @@ function priceBox(o){
   return `<div class="pricebox">
     ${p == null ? `<div class="big ask">Price on request</div>`
                 : `<div class="big">${inr(p)}</div>`}
-    <div class="plab">${p == null ? "Not in the price list" : "Price"}</div>
+    <div class="plab">${p == null ? "Quoted after inspection" : "Price"}</div>
     <div class="editrow">
       <button class="lnk" data-edit="${o.key}">${p == null ? "Set a price" : "Edit price"}</button>
     </div></div>`;
@@ -550,7 +618,8 @@ function svcHtml(o){
   return `<section class="svc ${on ? "sel" : ""}" id="s-${o.key}" data-key="${o.key}">
     ${o.top ? `<span class="ribbon">TOP PICK</span>` : ""}
     <div class="svchead">
-      <div><h4>${esc(o.name)}</h4><div class="ty">${esc(o.type)}</div></div>
+      <div><h4>${esc(o.name)}</h4><div class="ty">${esc(o.type)}</div>
+        ${o.confirm ? `<span class="cfm">Confirm with Head Office</span>` : ""}</div>
       ${priceBox(o)}
     </div>
     ${o.lead ? `<p class="lead">${esc(o.lead)}</p>` : ""}
@@ -565,29 +634,47 @@ function svcHtml(o){
     <div class="act">
       ${p == null
         ? `<button class="sec" disabled>No price yet</button><span class="hint">Set a price above to add it to a quote.</span>`
-        : `<button class="${on ? "off" : ""}" data-add="${o.key}">${on ? "✓ Added to quote – remove" : "+ Add to quote"}</button>`}
+        : `<button class="${on ? "off" : ""}" data-add="${o.key}">${on ? "\u2713 Added to quote \u2013 remove" : "+ Add to quote"}</button>`}
     </div>
   </section>`;
 }
 
-
-function tilePrice(o){ const p = priceOf(o); return p == null ? `<div class="pp ask">Price on request</div>` : `<div class="pp">${inr(p)}</div>`; }
+/* ---------- quick pick ---------- */
+function tilePrice(o){ const p = priceOf(o); return p == null ? `<div class="pp ask">On request</div>` : `<div class="pp">${inr(p)}</div>`; }
+function chip(o){
+  const p = priceOf(o);
+  return `<button class="ct sv" data-go="${o.key}"><b>${esc(o.name)}</b><em class="${p == null ? "ask" : ""}">${p == null ? "On request" : inr(p)}</em></button>`;
+}
 function quickHtml(){
-  const L = items.find(i => i.key === "ppf-lite"), R = items.find(i => i.key === "ppf-pro");
-  const tile = (k, o, yr, rec) => `<button class="qt ${ppfPick === k ? "on" : ""} ${rec ? "rec" : ""}" data-pick="${k}">
-      <span class="chk">✓</span><div class="yr">${yr}<small>year warranty</small></div>
-      <div class="nm">${esc(o.name)} · ${esc(PPF_PRODUCTS[k].thickness)}</div>${tilePrice(o)}</button>`;
-  const coats = items.filter(i => i.group === "coat").map(o => { const p = priceOf(o);
-    return `<button class="ct" data-go="${o.key}"><b>${esc(o.name)}</b><span>${esc(COATING_PACKAGES[+o.key.split("-")[1]].warranty)} warranty</span><em>${p == null ? "–" : inr(p)}</em></button>`; }).join("");
-  const svcs = items.filter(i => i.group === "other").map(o => { const p = priceOf(o);
-    return `<button class="ct sv" data-go="${o.key}"><b>${esc(o.name)}</b><em class="${p == null ? "ask" : ""}">${p == null ? "On request" : inr(p)}</em></button>`; }).join("");
+  const films = inCat("ppf").filter(o => ppfPick === "all" || o.pgroup === ppfPick);
+  const filmTiles = films.map(o => `<button class="qt ${o.top ? "rec" : ""}" data-go="${o.key}">
+      <div class="yr">${o.years && o.years !== "-"
+        ? esc(o.years) + `<small>yr warranty</small>`
+        : `<span class="sp">Special</span><small>made to order</small>`}</div>
+      <div class="nm">${esc(o.name)}</div>${tilePrice(o)}</button>`).join("")
+    || `<p class="hint">No film in this finish yet.</p>`;
+
+  const chips = PPF_GROUPS.filter(g => g.id === "all" || items.some(o => o.pgroup === g.id))
+    .map(g => `<button class="fch ${ppfPick === g.id ? "on" : ""}" data-pick="${g.id}">${esc(g.name)}</button>`).join("");
+
+  const coats = inCat("coat").map(o => {
+    const p = priceOf(o);
+    return `<button class="ct" data-go="${o.key}"><b>${esc(o.name)}</b><span>${esc(COATING_PACKAGES[+o.key.split("-")[1]].warranty)} warranty</span><em>${p == null ? "\u2013" : inr(p)}</em></button>`;
+  }).join("");
+
+  const rest = SERVICE_CATS.map(c => {
+    const list2 = inCat(c.id);
+    if(!list2.length) return "";
+    return `<div class="qlab">${esc(c.num)} \u00b7 ${esc(c.name)}</div><div class="cgrid">${list2.map(chip).join("")}</div>`;
+  }).join("");
+
   return `<div class="quick">
-    <h2>Quick pick</h2><p>Everything available for this car – tap any option to jump straight to its details.</p>
-    <div class="qlab">Paint protection film</div>
-    <div class="qgrid">${tile("lite", L, "5", false)}${tile("pro", R, "8", true)}</div>
-    ${ppfPick !== "both" ? `<button class="lnk m showall" data-pick="both">Show both PPF options</button>` : ""}
-    <div class="qlab">Ceramic &amp; graphene coatings</div><div class="cgrid">${coats}</div>
-    <div class="qlab">Studio services</div><div class="cgrid">${svcs}</div>
+    <h2>Quick pick</h2><p>Everything this studio can do for this car \u2013 tap any option to jump straight to its full details.</p>
+    <div class="qlab">01 \u00b7 Paint protection film</div>
+    <div class="fchips">${chips}</div>
+    <div class="qgrid">${filmTiles}</div>
+    <div class="qlab">02 \u00b7 Ceramic &amp; graphene coatings</div><div class="cgrid">${coats}</div>
+    ${rest}
   </div>`;
 }
 function goTo(key){
@@ -595,30 +682,59 @@ function goTo(key){
   el.scrollIntoView({behavior:"smooth", block:"start"});
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
+
 /* ---------- page ---------- */
+/* every section on the page, in order – used for the nav, the body and the spy */
+function sections(){
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const out = [
+    { id:"ppf", num:"01", name:"Paint Protection Film",
+      lead:`Dragon PPF in every finish we fit \u2013 gloss, matte, colour change and partial kits. Full-body gloss is priced for the <b>${esc(ppfSeg.name)}</b> segment; the other finishes are quoted after inspection.`,
+      cards:inCat("ppf").filter(o => ppfPick === "all" || o.pgroup === ppfPick) },
+    { id:"coat", num:"02", name:"Ceramic &amp; Graphene Coatings",
+      lead:`Priced for the <b>${esc(coatSeg.name)}</b> coating segment. Each package adds layers and surfaces \u2013 the warranty shown is for the painted-body coating.`,
+      cards:inCat("coat") }
+  ];
+  SERVICE_CATS.forEach(c => {
+    const cards = inCat(c.id);
+    if(cards.length) out.push({ id:c.id, num:c.num, name:c.name, lead:c.lead, cards:cards });
+  });
+  return out;
+}
+
 function render(){
   const keep = window.scrollY;
   const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
-  const g = n => items.filter(i => i.group === n && (n !== "ppf" || ppfPick === "both" || i.key === "ppf-" + ppfPick)).map(svcHtml).join("");
+  const secs = sections();
+  const nServices = items.filter(o => o.group === "other").length;
+
+  const body = secs.map(sec => `
+    <div class="sechead" id="${sec.id}">
+      <h2>Section ${sec.num}</h2>
+      <h3>${sec.name}</h3>
+      <p>${sec.lead}</p>
+      ${sec.id === "ppf" ? `<div class="fchips tight">${PPF_GROUPS.filter(g => g.id === "all" || items.some(o => o.pgroup === g.id)).map(g => `<button class="fch ${ppfPick === g.id ? "on" : ""}" data-pick="${g.id}">${esc(g.name)}</button>`).join("")}</div>` : ""}
+    </div>
+    ${sec.cards.map(svcHtml).join("") || `<p class="hint">Nothing in this section yet.</p>`}`).join("");
 
   $("#page").innerHTML = `
     <div class="hero">
       <div class="media">
         <img class="bg" id="herobg" alt="">
         <img class="fg" id="heroimg" alt="${esc(cur.name)}">
-        <span class="shot" id="shot" style="display:none">Illustration – no photo yet</span>
+        <span class="shot" id="shot" style="display:none">Illustration \u2013 no photo yet</span>
       </div>
       <div class="herotext">
         <div class="eyebrow">Price &amp; service details</div>
         <h1>${esc(cur.name)}</h1>
         <div class="tags">
-          <span class="tag">PPF · ${esc(ppfSeg.name)}</span>
-          <span class="tag">Coating · ${esc(coatSeg.name)}</span>
+          <span class="tag">PPF \u00b7 ${esc(ppfSeg.name)}</span>
+          <span class="tag">Coating \u00b7 ${esc(coatSeg.name)}</span>
         </div>
         <div class="herostats">
-          <div><b>2</b><span>PPF grades</span></div>
+          <div><b>${inCat("ppf").length}</b><span>Films</span></div>
           <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
-          <div><b>${OTHER_SERVICES.length}</b><span>Services</span></div>
+          <div><b>${nServices}</b><span>Services</span></div>
         </div>
       </div>
     </div>
@@ -630,26 +746,9 @@ function render(){
     ${cur.custom ? `<div class="warn"><b>Manual segment selection.</b> Prices below come from the segments you picked,
       not from a car record.</div>` : ""}
 
-    <div class="jump">
-      <a href="#ppf">Paint Protection Film</a>
-      <a href="#coat">Ceramic &amp; Graphene</a>
-      <a href="#other">Wash, Interior &amp; Other</a>
-    </div>
+    <div class="jump">${secs.map(sec => `<a href="#${sec.id}">${sec.num} ${sec.name}</a>`).join("")}</div>
 
-    <div class="sechead" id="ppf"><h2>01 — Paint Protection</h2><h3>Dragon PPF · Full Body</h3>
-      <p>Full-body paint protection film in Sheen (Gloss) finish, priced for the <b>${esc(ppfSeg.name)}</b>
-      segment. Two film grades – the difference is thickness and warranty length.</p></div>
-    ${g("ppf")}
-
-    <div class="sechead" id="coat"><h2>02 — Coatings</h2><h3>Ceramic &amp; Graphene</h3>
-      <p>Priced for the <b>${esc(coatSeg.name)}</b> coating segment. Each package adds layers and surfaces –
-      the warranty shown is for the painted-body coating.</p></div>
-    ${g("coat")}
-
-    <div class="sechead" id="other"><h2>03 — Studio Services</h2><h3>Wash, Interior &amp; Other</h3>
-      <p>Studio services, not segment-priced. Anything showing "Price on request" has no price in
-      <b>data.js</b> yet – set one with <b>Set a price</b> and it's saved on this device.</p></div>
-    ${g("other")}`;
+    ${body}`;
 
   loadHero($("#heroimg"), cur.name);
   window.scrollTo(0, keep);
@@ -661,7 +760,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return;
 
   if(t.dataset.go){ goTo(t.dataset.go); return; }
-  if(t.dataset.pick){ ppfPick = t.dataset.pick; render(); if(ppfPick !== "both") goTo("ppf-" + ppfPick); return; }
+  if(t.dataset.pick){ ppfPick = t.dataset.pick; render(); return; }
   if(t.dataset.add){
     const k = t.dataset.add, on = !sel.has(k);
     on ? sel.add(k) : sel.delete(k);
@@ -832,7 +931,7 @@ $("#bPrint").onclick = () => {
 window.addEventListener("scroll", () => {
   $("#totop").classList.toggle("show", scrollY > 700);
   let c2 = null;
-  ["ppf","coat","other"].forEach(id => { const e = document.getElementById(id); if(e && e.getBoundingClientRect().top < 140) c2 = id; });
+  sections().forEach(sec => { const e = document.getElementById(sec.id); if(e && e.getBoundingClientRect().top < 140) c2 = sec.id; });
   document.querySelectorAll(".jump a").forEach(a => a.classList.toggle("act2", a.getAttribute("href") === "#" + c2));
 }, {passive:true});
 $("#totop").onclick = () => scrollTo({top:0, behavior:"smooth"});

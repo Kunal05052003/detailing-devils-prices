@@ -1,6 +1,23 @@
 /* =========================================================
    DETAILING DEVILS – PRICE DATA  (edit this file to update prices)
-   Source: Dragon PPF Price List, Coatings Price List, Studio Training Manual
+
+   WHERE THE NUMBERS COME FROM
+   - PPF_SEGMENTS (Lite / Pro, gloss, full body) ....... Dragon PPF Price List
+   - COATING_SEGMENTS + COATING_PACKAGES ............... Coatings Price List
+   - Everything else ................................... NO PRICE ON FILE
+
+   Anything with  price: null  shows as "Price on request" on the page and a
+   staff member can type a price in (it is saved on that device only).
+
+   SERVICE NAMES
+   - Confirmed on detailingdevils.com / hr26garage.com: Ceramic Coating,
+     Paint Protection Film (gloss / matte / colour, full body or panel-wise),
+     Paint Correction, Interior Detailing, Window Film, Wheel & Trim,
+     Graphene Coating, Premium Car Wash.
+   - Items marked  confirm: true  are NOT named anywhere on the public site.
+     They are standard studio work added here because customers ask for them.
+     CONFIRM AVAILABILITY AND PRICE WITH HEAD OFFICE BEFORE QUOTING.
+
    All prices in INR, EXCLUSIVE of GST (18%).
    ========================================================= */
 
@@ -17,10 +34,60 @@ const PPF_SEGMENTS = {
   "luxury":        { name: "Luxury / Performance",      lite: 140000, pro: 160000 }
 };
 
+/* ---------- PPF products ----------
+   seg   : which column of PPF_SEGMENTS holds the price ("lite" / "pro"),
+           or null when there is no price on file yet.
+   group : used by the finish filter chips on the page
+           gloss | matte | colour | partial | special
+   years : the big number on the quick-pick tile ("-" when not fixed) */
 const PPF_PRODUCTS = {
-  lite: { name: "Dragon PPF – Immortal Lite", warranty: "5 Year Warranty", thickness: "7 mil (178 micron)" },
-  pro:  { name: "Dragon PPF – Immortal Pro",  warranty: "8 Year Warranty", thickness: "8.5 mil (216 micron)" }
+  lite: {
+    name: "Dragon PPF – Immortal Lite", seg: "lite", group: "gloss", years: "5",
+    warranty: "5 Year Warranty", thickness: "7 mil (178 micron)"
+  },
+  pro: {
+    name: "Dragon PPF – Immortal Pro", seg: "pro", group: "gloss", years: "8", top: true,
+    warranty: "8 Year Warranty", thickness: "8.5 mil (216 micron)"
+  },
+  matte: {
+    name: "Dragon PPF – Haze (Matte)", seg: null, group: "matte", years: "5-8",
+    warranty: "5-8 Year Warranty (grade dependent)", thickness: "7 - 8.5 mil"
+  },
+  colour: {
+    name: "Dragon PPF – Colour Change", seg: null, group: "colour", years: "5",
+    warranty: "5 Year Warranty", thickness: "7 - 8 mil"
+  },
+  photochromic: {
+    name: "Photochromic Colour-Flip Film", seg: null, group: "special", years: "-", confirm: true,
+    warranty: "Confirm with Head Office", thickness: "Confirm with Head Office"
+  },
+  front: {
+    name: "PPF Front Kit (Partial)", seg: null, group: "partial", years: "5-8",
+    warranty: "Same as the film grade chosen", thickness: "7 / 8.5 mil"
+  },
+  panel: {
+    name: "PPF Panel-Wise (Per Panel)", seg: null, group: "partial", years: "5-8",
+    warranty: "Same as the film grade chosen", thickness: "7 / 8.5 mil"
+  },
+  interior: {
+    name: "Interior PPF", seg: null, group: "partial", years: "1-3",
+    warranty: "1-3 Years", thickness: "6 - 8 mil"
+  },
+  lights: {
+    name: "Head Light & Tail Light PPF", seg: null, group: "partial", years: "3-5",
+    warranty: "3-5 Years", thickness: "7 - 8.5 mil"
+  }
 };
+
+/* The finish filter chips above the PPF section */
+const PPF_GROUPS = [
+  { id: "all",     name: "All films" },
+  { id: "gloss",   name: "Gloss / Sheen" },
+  { id: "matte",   name: "Matte / Haze" },
+  { id: "colour",  name: "Colour change" },
+  { id: "partial", name: "Partial & interior" },
+  { id: "special", name: "Special order" }
+];
 
 /* ---------- Coating segments (9) ----------
    prices: [9H DNA RE-LOAD, 9H DNA PRO, 10H DNA ABSOLUTE, 10H DNA GRAPHENE] */
@@ -43,27 +110,74 @@ const COATING_PACKAGES = [
   { name: "10H DNA GRAPHENE", type: "Graphene Coating", warranty: "6 Years", covers: ["Painted body", "Windshield", "Tyre", "Wheel"], top: true }
 ];
 
-/* ---------- Other services (wash, interior, polish, etc.) ----------
-   NOT found in the PDFs provided. Add them here and they appear for every car.
-   price can be a flat number, or an object per PPF segment id, e.g.
-     { name: "Foam Wash", price: 800 }
-     { name: "Interior Detailing", price: { "hatchback": 3000, "compact-suv": 3500 } }
-   Leave price as null to show "Price on request" (staff can set one on the page). */
+/* ---------- Sections on the detail page, in display order ----------
+   PPF is 01 and Coatings is 02 (they are built in from the price lists).
+   Everything below is driven by the "cat" field on each service. */
+const SERVICE_CATS = [
+  { id: "glass",    num: "03", name: "Glass & Window Film",
+    lead: "Sun film, windshield coating and glass restoration. Heat-rejection film must meet the legal VLT limits for Indian roads." },
+  { id: "repair",   num: "04", name: "Scratch, Dent & Paint Correction",
+    lead: "Scratch and dent work is quoted only after the panel is inspected - depth, paint thickness and whether the scratch has gone through the clear coat all change the price." },
+  { id: "wash",     num: "05", name: "Wash & Exterior Detailing",
+    lead: "Maintenance washes and full exterior detailing, from a 45-minute foam wash to a multi-stage gloss restoration." },
+  { id: "interior", num: "06", name: "Interior Care",
+    lead: "Cabin cleaning, protection and restoration - seats, roof liner, leather, plastics and the air-conditioning system." },
+  { id: "armor",    num: "07", name: "Armor & Restoration",
+    lead: "Coatings and restoration for the parts that take the most abuse: lights, wheels, tyres and exterior trim." },
+  { id: "bike",     num: "08", name: "Bike & Motorcycle",
+    lead: "Two-wheeler work is priced by engine size and bodywork, not by the car segment above. Every bike is quoted after inspection." }
+];
+
+/* ---------- Services ----------
+   cat   : which section it appears in (see SERVICE_CATS)
+   price : flat number, or an object keyed by PPF segment id, or null for
+           "Price on request"
+     { name: "Foam Wash", cat: "wash", price: 800 }
+     { name: "Interior Detailing", cat: "interior", price: { "hatchback": 3000 } }
+   confirm: true  -> not named on the public Detailing Devils site; check first */
 const OTHER_SERVICES = [
-  // Names are from the "Services We Offer" slide. Prices were not in any PDF.
-  { name: "Devils Basic Wash", price: null },
-  { name: "Devils Cleaning", price: null },
-  { name: "Devils Cleaning + Interior Protection", price: null },
-  { name: "Exterior Detailing", price: null },
-  { name: "Interior Detailing", price: null },
-  { name: "Skin Restoration System (SRS)", price: null },
-  { name: "Head Light + Tail Light Restoration", price: null },
-  { name: "Windscreen Restoration", price: null },
-  { name: "Windscreen Armor – Crystal Vision", price: null },
-  { name: "Head Light Armor", price: null },
-  { name: "Leather Conditioning", price: null },
-  { name: "Wheel Armor", price: null },
-  { name: "Tyre Armor", price: null }
+  /* --- 03 Glass & window film --- */
+  { name: "Window Film – Heat Rejection", cat: "glass", price: null, confirm: true },
+  { name: "Windscreen Armor – Crystal Vision", cat: "glass", price: null },
+  { name: "Windscreen Restoration", cat: "glass", price: null },
+
+  /* --- 04 Scratch, dent & paint correction --- */
+  { name: "Skin Restoration System (SRS)", cat: "repair", price: null },
+  { name: "Scratch Removal – Single Panel", cat: "repair", price: null, confirm: true },
+  { name: "Scratch Removal – Full Body", cat: "repair", price: null, confirm: true },
+  { name: "Paintless Dent Removal (Per Dent)", cat: "repair", price: null, confirm: true },
+  { name: "Denting & Painting (Per Panel)", cat: "repair", price: null, confirm: true },
+
+  /* --- 05 Wash & exterior detailing --- */
+  { name: "Devils Basic Wash", cat: "wash", price: null },
+  { name: "Devils Cleaning", cat: "wash", price: null },
+  { name: "Devils Cleaning + Interior Protection", cat: "wash", price: null },
+  { name: "Exterior Detailing", cat: "wash", price: null },
+  { name: "Engine Bay Detailing", cat: "wash", price: null, confirm: true },
+  { name: "Underbody Anti-Rust Coating", cat: "wash", price: null, confirm: true },
+
+  /* --- 06 Interior care --- */
+  { name: "Interior Detailing", cat: "interior", price: null },
+  { name: "Leather Conditioning", cat: "interior", price: null },
+  { name: "Fabric & Leather Coating", cat: "interior", price: null, confirm: true },
+  { name: "Roof Liner Restoration", cat: "interior", price: null, confirm: true },
+  { name: "Odour Removal & Anti-Bacterial Treatment", cat: "interior", price: null, confirm: true },
+
+  /* --- 07 Armor & restoration --- */
+  { name: "Head Light + Tail Light Restoration", cat: "armor", price: null },
+  { name: "Head Light Armor", cat: "armor", price: null },
+  { name: "Wheel Armor", cat: "armor", price: null },
+  { name: "Tyre Armor", cat: "armor", price: null },
+  { name: "Alloy Wheel Restoration", cat: "armor", price: null, confirm: true },
+  { name: "Plastic & Trim Restoration", cat: "armor", price: null, confirm: true },
+
+  /* --- 08 Bike & motorcycle --- */
+  { name: "Bike Detailing – Full", cat: "bike", price: null, confirm: true },
+  { name: "Bike Ceramic Coating", cat: "bike", price: null, confirm: true },
+  { name: "Bike Graphene Coating", cat: "bike", price: null, confirm: true },
+  { name: "Bike PPF – Tank & Fairing", cat: "bike", price: null, confirm: true },
+  { name: "Bike PPF – Full Body", cat: "bike", price: null, confirm: true },
+  { name: "Bike Scratch Removal & Paint Correction", cat: "bike", price: null, confirm: true }
 ];
 
 /* ---------- Cars ----------
