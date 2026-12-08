@@ -822,7 +822,7 @@ function render(){
         <div class="herostats">
           ${cur.bike
             ? `<div><b>${nServices}</b><span>Services</span></div>
-               <div><b>5</b><span>Free washes</span></div>
+               <div><b>3</b><span>Free washes</span></div>
                <div><b>${items.filter(o => /PPF/i.test(o.name)).length}</b><span>PPF options</span></div>`
             : `<div><b>${inCat("ppf").length}</b><span>Films</span></div>
                <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
@@ -912,7 +912,7 @@ const FREEBIES_CAR = [
 ];
 /* Bikes get a different card: five washes, claimable whenever they like. */
 const FREEBIES_BIKE = [
-  {n:"5", t:"Premium Bike Wash", d:"Five premium washes \u00b7 claim any time, no expiry"}
+  {n:"3", t:"Premium Bike Wash", d:"Three premium washes \u00b7 claim any time, no expiry"}
 ];
 const freebies = () => (cur && cur.bike ? FREEBIES_BIKE : FREEBIES_CAR);
 
