@@ -428,8 +428,8 @@
   </div>
 </div></div>
 
-<script src="data.js"></script>
-<script src="details.js"></script>
+<script src="data.js?v=20261208"></script>
+<script src="details.js?v=20261208"></script>
 <script>
 const $ = s => document.querySelector(s);
 const inr = n => "₹" + Number(Math.round(n)).toLocaleString("en-IN");
@@ -518,6 +518,20 @@ const P = new URLSearchParams(location.search);
    render() reaches for helpers declared further down, so everything has to
    exist before the first paint. */
 function boot(){
+  /* A stale browser cache can pair a new car.html with an old data.js.
+     Without this check the page just renders blank. */
+  const need = {PPF_PRODUCTS:typeof PPF_PRODUCTS, PPF_GROUPS:typeof PPF_GROUPS,
+                SERVICE_CATS:typeof SERVICE_CATS, OTHER_SERVICES:typeof OTHER_SERVICES,
+                PPF_DETAILS:typeof PPF_DETAILS, SERVICE_DETAILS:typeof SERVICE_DETAILS};
+  const missing = Object.keys(need).filter(k => need[k] === "undefined");
+  if(missing.length){
+    $("#page").innerHTML = `<div class="warn" style="margin-top:24px">
+      <b>Your browser is showing old files.</b> This page loaded a newer <b>car.html</b> together with an
+      out-of-date copy of <b>data.js</b> / <b>details.js</b> (missing: ${missing.join(", ")}).
+      <br><br>Press <b>Ctrl + Shift + R</b> (or <b>Cmd + Shift + R</b> on Mac) to force a refresh.
+      If it keeps happening, open the link in a private / incognito window.</div>`;
+    return;
+  }
   if(!cur){
     $("#page").innerHTML = `<div class="sechead"><h2>Not found</h2><h3>We couldn't match that car</h3>
       <p>"${esc(P.get("car") || "")}" isn't in the car list. Go back and search again, or use

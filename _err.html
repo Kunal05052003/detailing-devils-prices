@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detailing Devils – Car Details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.webp">
+<style>
+  :root{
+    --bg:#08080a; --card:#141418; --card2:#1c1c22; --card3:#232329;
+    --line:#2a2a33; --line2:#36363f;
+    --text:#f4f4f6; --mut:#9a9aa6; --mut2:#6f6f7b;
+    --red:#e11d2e; --red2:#ff3b4a; --red3:#ff6b76;
+    --gold:#f0b429; --ok:#22c55e;
+    --r:18px; --sh:0 18px 40px -22px #000c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.55 ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(900px 420px at 15% -150px,#54101a66,transparent),
+               radial-gradient(700px 400px at 95% 10%,#1b1030aa,transparent)}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 18px 120px}
+  a{color:var(--red2);text-decoration:none}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 14px}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--mut);
+    background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:30px;transition:.18s}
+  .back:hover{color:var(--text);border-color:var(--red);transform:translateX(-2px)}
+  .brand{font-weight:800;letter-spacing:1.2px;font-size:15px} .brand span{color:var(--red2)}
+
+  /* ---------- hero: bright photo panel + info ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:26px;overflow:hidden;
+    border:1px solid var(--line2);background:linear-gradient(135deg,#17111a,#0e0e13);box-shadow:var(--sh),0 0 0 1px #ffffff08 inset}
+  .media{position:relative;min-height:300px;aspect-ratio:16/10;overflow:hidden;background:#0c0c10}
+  .media .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;
+    filter:blur(28px) saturate(1.3) brightness(.55);transform:scale(1.1)}
+  .media .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+    filter:drop-shadow(0 18px 30px #000a);transition:transform .6s ease}
+  .hero:hover .fg{transform:scale(1.03)}
+  .shot{position:absolute;left:12px;bottom:12px;font-size:11px;color:#ffffffbb;background:#0008;
+    border:1px solid #ffffff22;padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+  .herotext{padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+    background:radial-gradient(420px 260px at 100% 0,#e11d2e22,transparent)}
+  .eyebrow{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .herotext h1{margin:6px 0 0;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.6px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{background:#e11d2e26;color:var(--red3);border:1px solid #e11d2e66;padding:6px 13px;
+    border-radius:30px;font-size:12.5px;font-weight:600}
+  .tag.n{background:#ffffff12;color:#d8d8e0;border-color:#ffffff22}
+  .herostats{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .herostats div{flex:1;min-width:92px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:10px 12px}
+  .herostats b{display:block;font-size:22px;letter-spacing:-.5px}
+  .herostats span{font-size:11px;color:var(--mut);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  @media (max-width:760px){.hero{grid-template-columns:1fr}.media{min-height:0}.herotext{padding:22px 20px}}
+
+  .warn{background:linear-gradient(90deg,#f59e0b1f,#f59e0b0a);border:1px solid #f59e0b55;
+    border-left:4px solid var(--gold);color:#fcd34d;padding:13px 16px;border-radius:0 12px 12px 0;font-size:14px;margin:16px 0}
+
+
+
+  /* ---------- quick pick ---------- */
+  .quick{margin:20px 0 0;background:linear-gradient(180deg,var(--card),#101014);border:1px solid var(--line);
+    border-radius:22px;padding:20px;box-shadow:var(--sh)}
+  .quick h2{margin:0 0 4px;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .quick p{margin:0 0 14px;color:var(--mut);font-size:14px}
+  .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .qt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);
+    border-radius:16px;padding:16px 18px;transition:.18s;display:block;position:relative}
+  .qt:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .qt.on{border-color:var(--red);background:linear-gradient(180deg,#2a1219,#1a0f13);box-shadow:0 14px 30px -18px var(--red)}
+  .qt .yr{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .qt .yr small{font-size:14px;font-weight:700;color:var(--mut);letter-spacing:0;margin-left:5px}
+  .qt .nm{margin-top:6px;font-size:13px;color:var(--mut)}
+  .qt .pp{margin-top:10px;font-size:22px;font-weight:800}
+  .qt .pp.ask{font-size:14px;color:var(--mut);font-weight:600}
+  .qt .chk{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);
+    display:grid;place-items:center;font-size:12px;color:transparent}
+  .qt.on .chk{background:var(--red);border-color:var(--red);color:#fff}
+  .qt.rec:after{content:"POPULAR";position:absolute;top:-9px;left:16px;background:linear-gradient(90deg,var(--red),var(--red2));
+    font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:30px}
+  .qlab{margin:18px 0 9px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut2);font-weight:800}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+  .ct{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card2);border:1px solid var(--line);
+    border-radius:12px;padding:10px 13px;color:var(--text);transition:.18s}
+  .ct:hover{border-color:var(--red);background:var(--card3);transform:translateY(-2px)}
+  .ct b{display:block;font-size:13px}.ct span{font-size:12px;color:var(--mut)}
+  .ct em{display:block;font-style:normal;font-weight:800;font-size:16px;margin-top:3px}
+  .ct.sv{padding:9px 13px}.ct.sv em{font-size:14px}.ct em.ask{font-size:12px;font-weight:600;color:var(--mut)}
+  .showall{margin-top:12px}
+  .flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,100%{box-shadow:var(--sh)}25%{box-shadow:0 0 0 3px var(--red2),0 0 40px -4px var(--red)}}
+
+
+  /* ---------- logo, motion, polish ---------- */
+  .brand img{height:42px;width:auto;display:block;filter:drop-shadow(0 4px 16px #ff1a2e55);transition:.25s}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .brand small{font:700 11px/1.2 Fredoka,'Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ff1a1a;white-space:nowrap}
+  .brand:hover img{transform:scale(1.05) rotate(-1deg);filter:drop-shadow(0 6px 22px #ff1a2eaa)}
+  .topbar{position:relative;z-index:2}
+  body:after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;opacity:.55;
+    background:conic-gradient(from 0deg at 70% 20%,#e11d2e22,transparent 25%,#6d28d922 50%,transparent 75%,#e11d2e22);
+    filter:blur(80px);animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero,.quick,.svc,.sechead{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .quick{animation-delay:.08s}
+  .hero{position:relative}
+  .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:26px;
+    background:linear-gradient(115deg,transparent 40%,#ffffff12 50%,transparent 60%);background-size:250% 100%;
+    animation:shine 5s ease-in-out infinite}
+  @keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+  .svc.sel{box-shadow:0 0 0 1px var(--red),0 24px 50px -24px var(--red)}
+  .jump a.act2{background:linear-gradient(135deg,var(--red),#c01024);border-color:var(--red);color:#fff}
+  .sechead h2:before{content:"";display:inline-block;width:26px;height:2px;background:var(--red2);vertical-align:middle;margin-right:10px}
+  .totop{position:fixed;right:16px;bottom:92px;z-index:15;width:44px;height:44px;border-radius:50%;padding:0;
+    background:#141418e6;border:1px solid var(--line2);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.25s;font-size:18px}
+  .totop.show{opacity:1;pointer-events:auto}
+  .foot img{height:30px;opacity:.9}
+  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+  /* ---------- jump nav ---------- */
+  .jump{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 4px;position:sticky;top:0;z-index:6;
+    padding:10px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+  .jump a{background:var(--card);border:1px solid var(--line);color:#d4d4dc;padding:8px 15px;
+    border-radius:30px;font-size:13px;font-weight:600;transition:.18s}
+  .jump a:hover{border-color:var(--red);color:#fff;background:var(--card2)}
+
+  /* ---------- sections ---------- */
+  .sechead{margin:40px 0 16px;scroll-margin-top:68px}
+  .sechead h2{margin:0;font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:var(--red3);font-weight:800}
+  .sechead h3{margin:5px 0 0;font-size:26px;letter-spacing:-.3px}
+  .sechead p{margin:9px 0 0;color:var(--mut);font-size:14.5px;max-width:720px}
+
+  /* ---------- service card ---------- */
+  .svc{scroll-margin-top:70px;background:linear-gradient(180deg,var(--card),#111116);border:1px solid var(--line);
+    border-radius:var(--r);padding:22px;margin-bottom:16px;position:relative;transition:.2s;box-shadow:var(--sh)}
+  .svc:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .svc.sel{border-color:var(--red);background:linear-gradient(180deg,#1f1116,#140d10)}
+  .svc.sel:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;
+    background:linear-gradient(180deg,var(--red2),var(--red));border-radius:0 3px 3px 0}
+  .ribbon{position:absolute;top:-11px;left:22px;background:linear-gradient(90deg,var(--red),var(--red2));
+    font-size:10.5px;font-weight:800;letter-spacing:1px;padding:4px 11px;border-radius:30px;box-shadow:0 6px 16px -6px var(--red)}
+
+  .svchead{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  .svchead h4{margin:0;font-size:21px;letter-spacing:-.2px}
+  .ty{color:var(--mut2);font-size:12px;margin-top:4px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  .lead{margin:12px 0 0;color:#c9c9d2;font-size:15px;max-width:640px}
+
+  /* ---------- price + edit ---------- */
+  .pricebox{text-align:right;min-width:190px}
+  .big{font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-1px;
+    background:linear-gradient(180deg,#fff,#c9c9d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .big.ask{font-size:17px;font-weight:700;letter-spacing:0;background:none;color:var(--mut)}
+  .plab{color:var(--mut2);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-top:5px}
+  .lnk{background:none;border:0;color:var(--red3);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 2px}
+  .lnk:hover{text-decoration:underline} .lnk.m{color:var(--mut)}
+  .editrow{display:flex;gap:7px;justify-content:flex-end;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .editrow input{width:130px;padding:9px 11px;font-size:16px;font-weight:700;text-align:right;
+    border-radius:10px;border:1.5px solid var(--red);background:#0e0e12;color:var(--text);outline:none}
+  .editrow .rupee{color:var(--mut);font-weight:700}
+
+  /* ---------- specs + lists ---------- */
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:20px}
+  .spec{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;transition:.18s}
+  .spec:hover{background:var(--card3);border-color:var(--line2)}
+  .spec b{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut2);font-weight:800;margin-bottom:3px}
+  .spec span{font-size:14.5px;font-weight:600}
+
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px;margin-top:22px}
+  .block h5{margin:0 0 10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut2);font-weight:800}
+  .block ul{margin:0;padding:0;list-style:none}
+  .block li{font-size:14.5px;margin-bottom:7px;padding-left:22px;position:relative;color:#d2d2db}
+  .block li:before{content:"";position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:2px;
+    background:linear-gradient(135deg,var(--red2),var(--red))}
+  .pills{display:flex;flex-wrap:wrap;gap:7px}
+  .pills span{font-size:12.5px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:5px 11px;color:#cfcfd8}
+  .note{margin-top:16px;font-size:13.5px;color:#fcd34d;background:#f59e0b12;border-left:3px solid #f59e0b77;
+    padding:10px 14px;border-radius:0 10px 10px 0}
+
+  .act{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  button{background:linear-gradient(135deg,var(--red),#c01024);color:#fff;border:0;padding:11px 20px;
+    border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit}
+  button:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px var(--red2)}
+  button.sec{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  button.sec:hover{border-color:var(--line2);box-shadow:none}
+  button.off{background:#e11d2e1a;border:1px solid var(--red);color:var(--red3)}
+  button[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+  .hint{color:var(--mut2);font-size:13px}
+
+  /* ---------- sticky total bar ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#0c0c10f2;backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:12px 18px;z-index:20;box-shadow:0 -14px 34px -20px #000}
+  .bar .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .tot b{font-size:23px;letter-spacing:-.5px} .tot small{color:var(--mut);display:block;font-size:12.5px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+
+  .foot{color:var(--mut2);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px;
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  #quote{display:none;position:absolute;left:-10000px;top:0}
+
+  /* ---------- readable dark cards: bright text, soft surfaces ---------- */
+  :root{--mut:#b9b9c6;--mut2:#9494a3}
+  .svc{background:linear-gradient(180deg,#1a1a21,#15151b);border:1px solid #30303b;color:#f3f3f7}
+  .svc:hover{border-color:#44445280}
+  .svc.sel{background:linear-gradient(180deg,#2a1218,#1a1014);border-color:var(--red)}
+  .svc h4{color:#fff}
+  .svc .ty{color:#ff8a94}
+  .svc .lead{color:#dcdce4}
+  .svc .big{background:none;-webkit-text-fill-color:#fff;color:#fff}
+  .svc .big.ask{-webkit-text-fill-color:#b9b9c6;color:#b9b9c6}
+  .svc .plab{color:#9d9dab}
+  .svc .lnk{color:#ff7e8a}.svc .lnk.m{color:#b9b9c6}
+  .svc .spec{background:#22222b;border:1px solid #33333f}
+  .svc .spec:hover{background:#292933;border-color:#44444f}
+  .svc .spec b{color:#a3a3b2}.svc .spec span{color:#f6f6fa}
+  .svc .block h5{color:#a3a3b2}
+  .svc .block li{color:#e8e8ee}
+  .svc .pills span{background:#262630;border:1px solid #37374300;color:#ececf2}
+  .svc .note{background:#f0b4291a;border-left:3px solid #f0b429;color:#ffe29a}
+  .svc .act{border-top:1px solid #30303b}
+  .svc button.sec{background:#262630;border:1px solid #3a3a46;color:#e8e8ee}
+  .svc button.off{background:#e11d2e22;border:1px solid var(--red);color:#ffb3ba}
+  .svc .hint{color:#a3a3b2}
+  .qt .nm,.ct span{color:#b9b9c6}
+  .hero .tag.n,.herostats span{color:#c9c9d4}
+
+  @media (max-width:620px){
+    .pricebox{text-align:left;min-width:0} .editrow{justify-content:flex-start}
+    .big{font-size:27px} .herotext{padding:20px 18px}
+  }
+  /* ---------- confirm badge + finish filter chips ---------- */
+  .cfm{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;color:var(--gold);background:#f0b4291a;border:1px solid #f0b42955;
+    padding:3px 10px;border-radius:30px}
+  .fchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .fchips.tight{margin:14px 0 0}
+  .fch{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1px solid var(--line);
+    color:#d4d4dc;padding:7px 14px;border-radius:30px;font-size:12.5px;font-weight:700;transition:.18s}
+  .fch:hover{border-color:var(--red);color:#fff}
+  .fch.on{background:linear-gradient(135deg,var(--red),#c01024);border-color:var(--red);color:#fff}
+  .qt{text-align:left}
+  .qt .yr{font-size:26px}
+  .qt .yr .sp{font-size:18px;letter-spacing:-.3px;color:var(--gold)}
+  .qt .nm{min-height:34px}
+  .jump{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{white-space:nowrap;flex:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .wrap{padding:0 14px 150px}
+    .sechead h3{font-size:clamp(20px,5vw,26px)}
+    .svc{padding:18px}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 12px 160px}
+    .topbar{padding:12px 0 10px}
+    .brand img{height:34px}
+    .svc{padding:15px;border-radius:14px;margin-bottom:12px}
+    .svchead{flex-direction:column;gap:10px}
+    .svchead h4{font-size:18px}
+    .pricebox{text-align:left;min-width:0;width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+    .pricebox .plab{margin-top:0}
+    .editrow{justify-content:flex-start;width:100%}
+    .big{font-size:26px}
+    .specs{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+    .spec{padding:9px 11px}
+    .spec span{font-size:13.5px}
+    .cols{gap:16px;margin-top:16px}
+    .block li{font-size:13.5px}
+    .quick{padding:16px;border-radius:16px}
+    .qgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+    .qt{padding:13px 14px}
+    .cgrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+    .herostats div{min-width:0;padding:8px 10px}
+    .herostats b{font-size:18px}
+    .act{gap:9px}
+    button{padding:10px 16px;font-size:13.5px}
+    .bar{padding:10px 12px}
+    .bar .in{gap:8px}
+    .tot b{font-size:19px}
+    .btns{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .btns button{padding:10px 8px;font-size:12.5px;text-align:center}
+    .totop{bottom:122px;right:12px;width:40px;height:40px}
+  }
+  @media (max-width:400px){
+    .qgrid,.cgrid{grid-template-columns:1fr 1fr}
+    .big{font-size:23px}
+  }
+
+  /* ---------- one-page quotation sheet ---------- */
+  #qsheet{font-family:inherit;color:#14141a;background:#fff;width:190mm;transform-origin:top left;
+    --ink:#14141a;--mut:#6c6c7a;--mut2:#9a9aa8;--ln:#e4e4ec;--acc:#e11d2e}
+
+  /* header band */
+  #qsheet .qhead{display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(110deg,#17171f 0%,#23232e 55%,#2d1118 100%);
+    border-radius:10px;padding:9px 14px;color:#fff;margin-bottom:9px;position:relative;overflow:hidden}
+  #qsheet .qhead:after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;
+    border-radius:50%;background:#e11d2e;opacity:.17}
+  #qsheet .qhead img{height:27px;position:relative;z-index:1}
+  #qsheet .qhead .qh2{text-align:right;font-size:9px;color:#b9b9c6;line-height:1.55;position:relative;z-index:1}
+  #qsheet .qhead .qh2 b{display:block;font-size:13px;color:#fff;letter-spacing:2.4px;font-weight:800}
+  #qsheet .qhead .qh2 em{font-style:normal;color:#ff8a94;font-weight:700}
+
+  /* car strip */
+  #qsheet .qcar{display:flex;gap:11px;align-items:stretch;margin-bottom:10px}
+  #qsheet .qcar .qpic{width:66mm;height:36mm;flex:none;overflow:hidden;border-radius:9px;
+    background:#f1f1f5;position:relative;border:1px solid var(--ln)}
+  #qsheet .qcar .qpic img{width:100%;height:100%;object-fit:cover}
+  #qsheet .qcar .qinfo{flex:1;display:flex;flex-direction:column;justify-content:center;
+    border:1px solid var(--ln);border-left:3px solid var(--acc);border-radius:9px;padding:9px 12px;
+    background:linear-gradient(135deg,#fafafc,#f4f4f8)}
+  #qsheet .qcar .qeyeb{font-size:7.5px;letter-spacing:1.6px;color:var(--mut2);font-weight:700;margin-bottom:2px}
+  #qsheet .qcar h1{font-size:21px;letter-spacing:-.6px;line-height:1.1;margin-bottom:6px}
+  #qsheet .qchips span{display:inline-block;font-size:8.5px;font-weight:600;border:1px solid #dcdce4;
+    border-radius:20px;padding:2px 9px;margin:0 4px 3px 0;background:#fff;color:#3a3a46}
+  #qsheet .qchips span i{font-style:normal;color:var(--mut2);font-weight:500}
+
+  /* service card */
+  #qsheet .qitem{border:1px solid var(--ln);border-radius:9px;padding:0 0 8px;margin-bottom:7px;
+    break-inside:avoid;overflow:hidden;background:#fff}
+  #qsheet .qitem .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:linear-gradient(90deg,#f7f7fa,#fbfbfd);border-bottom:1px solid var(--ln);padding:7px 11px}
+  #qsheet .qitem .qno{width:15px;height:15px;flex:none;border-radius:50%;background:var(--acc);color:#fff;
+    font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:8px}
+  #qsheet .qitem .qnm{display:flex;align-items:center;min-width:0}
+  #qsheet .qitem h3{font-size:13px;letter-spacing:-.25px;line-height:1.2}
+  #qsheet .qitem .qty{font-size:8.5px;color:var(--mut);font-weight:500;display:block;margin-top:1px}
+  #qsheet .qitem .qpr{text-align:right;flex:none}
+  #qsheet .qitem .qpr b{font-size:16px;font-weight:800;letter-spacing:-.4px;display:block;line-height:1}
+  #qsheet .qitem .qpr small{font-size:7px;letter-spacing:1.1px;color:var(--mut2);font-weight:700}
+  #qsheet .qbody{padding:7px 11px 0}
+  #qsheet .qitem .qnm>div{min-width:0}
+
+  #qsheet .qwar{display:flex;align-items:center;gap:7px;font-size:9px;border-radius:6px;
+    background:linear-gradient(90deg,#fff3f4,#fffafa);border:1px solid #f4ccd2;
+    padding:4px 8px;margin-bottom:6px;color:#6f1220}
+  #qsheet .qwar .shld{width:12px;height:12px;flex:none;border-radius:3px;background:var(--acc);color:#fff;
+    font-size:7.5px;display:flex;align-items:center;justify-content:center;font-weight:800}
+  #qsheet .qwar b{color:#b1152a;font-weight:800}
+
+  #qsheet .qcols{display:grid;grid-template-columns:1.08fr 1fr;gap:5px 13px}
+  #qsheet .qcols.one{grid-template-columns:1fr}
+  #qsheet .qb h5{font-size:7.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut2);
+    font-weight:800;margin-bottom:3px;padding-bottom:2px;border-bottom:1px solid #f0f0f5}
+  #qsheet .qb ul{list-style:none;margin:0;padding:0}
+  #qsheet .qb li{font-size:9px;line-height:1.5;padding-left:11px;position:relative;color:#2a2a34}
+  #qsheet .qb li:before{content:"\2713";position:absolute;left:0;top:0;font-size:7.5px;
+    color:var(--acc);font-weight:800}
+  #qsheet .qb .qp span{display:inline-block;font-size:8.5px;border:1px solid #e2e2ea;background:#fafafc;
+    border-radius:20px;padding:1.5px 7px;margin:0 3px 3px 0;color:#32323c}
+  #qsheet .qb .qp.ben span{background:#fff6f7;border-color:#f3cdd3;color:#8a1626;font-weight:600}
+
+  /* complimentary panel */
+  #qsheet .qfree{border:1px solid #cfe6d6;border-radius:9px;overflow:hidden;margin-bottom:7px;break-inside:avoid;
+    background:linear-gradient(135deg,#f3fbf5,#fbfdfb)}
+  #qsheet .qfree .qfh{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#0f7a3d,#17964d);
+    color:#fff;padding:5px 11px}
+  #qsheet .qfree .qfh b{font-size:10px;letter-spacing:.4px;font-weight:800}
+  #qsheet .qfree .qfh small{font-size:8px;color:#c9f0d7;margin-left:auto;letter-spacing:.3px}
+  #qsheet .qfree .qfh .gift{width:13px;height:13px;border-radius:4px;background:#ffffff2e;
+    display:flex;align-items:center;justify-content:center;font-size:8px}
+  #qsheet .qfree .qfg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 11px}
+  #qsheet .qfree .qf{background:#fff;border:1px solid #d9ebe0;border-radius:7px;padding:6px 8px;position:relative}
+  #qsheet .qfree .qf .tag{position:absolute;top:5px;right:6px;font-size:6.5px;font-weight:800;letter-spacing:.8px;
+    background:#0f7a3d;color:#fff;border-radius:3px;padding:1px 4px}
+  #qsheet .qfree .qf b{display:block;font-size:14px;color:#0f7a3d;line-height:1;letter-spacing:-.5px}
+  #qsheet .qfree .qf strong{display:block;font-size:9.5px;margin:3px 0 1px;color:#17171f;letter-spacing:-.1px}
+  #qsheet .qfree .qf span{display:block;font-size:8px;color:var(--mut);line-height:1.4}
+
+  /* total */
+  #qsheet .qtot{display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden;
+    background:linear-gradient(110deg,#17171f,#24242f 60%,#3a1119);color:#fff;border-radius:9px;padding:9px 14px}
+  #qsheet .qtot:after{content:"";position:absolute;right:-22px;bottom:-30px;width:88px;height:88px;
+    border-radius:50%;background:var(--acc);opacity:.2}
+  #qsheet .qtot .ql{position:relative;z-index:1}
+  #qsheet .qtot .ql b{font-size:11px;letter-spacing:.3px;display:block}
+  #qsheet .qtot .ql small{font-size:8.5px;color:#b9b9c6;display:block;margin-top:1px}
+  #qsheet .qtot .qr{position:relative;z-index:1;text-align:right}
+  #qsheet .qtot .qr b{font-size:23px;letter-spacing:-.8px;display:block;line-height:1}
+  #qsheet .qtot .qr small{font-size:7.5px;letter-spacing:1.2px;color:#ff9aa3;font-weight:700}
+
+  #qsheet .qfoot{display:flex;justify-content:flex-end;align-items:center;font-size:8px;color:var(--mut2);
+    margin-top:7px;border-top:1px solid var(--ln);padding-top:5px}
+  #qsheet .qfoot b{color:#3a3a46}
+
+  @page{size:A4 portrait;margin:10mm}
+  @media print{
+    html,body{background:#fff!important;color:#000}
+    body:before{display:none!important}
+    .wrap>*{display:none!important}
+    .bar,.totop,.topbar,.jump,.quick,.warn,.shot,button{display:none!important}
+    .wrap{max-width:none;padding:0;margin:0}
+    #quote{display:block!important;position:static!important;left:auto;margin:0;padding:0}
+    #qsheet,#qsheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">&larr; Search another car</a>
+    <a class="brand" href="index.html" aria-label="Detailing Devils home"><img src="images/logo.png" alt="Detailing Devils"><small>Prime Studio &middot; Pune, Wakad</small></a>
+  </div>
+
+  <div id="page"></div>
+
+  <div class="foot">
+    <div>All prices in INR.</div>
+    <div style="display:flex;align-items:center;gap:14px"><img src="images/logo.png" alt="Detailing Devils"><span>+91 91852 92828 &middot; www.detailingdevils.com</span></div>
+  </div>
+  <button class="totop" id="totop" aria-label="Back to top">&uarr;</button>
+  <div id="quote"></div>
+</div>
+
+<div class="bar" id="bar" style="display:none"><div class="in">
+  <div class="tot"><b id="tAmt">₹0</b><small id="tSub"></small></div>
+  <div class="btns">
+    <button class="sec" id="bClear">Clear</button>
+    <button class="sec" id="bPrint">Print / PDF</button>
+    <button id="bWa">WhatsApp quote</button>
+  </div>
+</div></div>
+
+<script src="data.js"></script>
+<script src="details.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + Number(Math.round(n)).toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+let cur = null;            // {name, ppf, coat, unsure}
+let items = [];            // every rendered service: {key, scope, name, price, ...}
+const sel = new Set();     // selected keys
+let editing = null;        // key currently being edited
+let ppfPick = "all";       // which PPF finish group the page is filtered to
+
+/* ---------- custom prices (saved in this browser) ---------- */
+const STORE = "dd_price_overrides";
+let OV = {};
+try { OV = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e) { OV = {}; }
+function saveOV(){ try { localStorage.setItem(STORE, JSON.stringify(OV)); } catch(e) {} }
+
+/* ---------- car photo ---------- */
+const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2a1018"/><stop offset="55%" stop-color="#16121c"/><stop offset="1" stop-color="#0d0d12"/>
+      </linearGradient>
+      <linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a4a58"/><stop offset="1" stop-color="#23232c"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="500" fill="url(#g)"/>
+    <ellipse cx="600" cy="400" rx="430" ry="38" fill="#000" opacity=".45"/>
+    <path d="M190 360 q6-78 52-94 l92-74 q26-20 62-20h198 q40 0 70 24l108 86 118 22 q52 10 58 56 l4 32 q2 22-22 22H212 q-24 0-24-22z" fill="url(#c)"/>
+    <path d="M372 206 l74-58 q14-11 32-11h88v76z" fill="#11111a" opacity=".85"/>
+    <path d="M590 213v-76h84 q22 0 38 13l78 63z" fill="#11111a" opacity=".85"/>
+    <circle cx="368" cy="392" r="62" fill="#0a0a0e"/><circle cx="368" cy="392" r="30" fill="#3a3a46"/>
+    <circle cx="880" cy="392" r="62" fill="#0a0a0e"/><circle cx="880" cy="392" r="30" fill="#3a3a46"/>
+    <rect x="952" y="300" width="60" height="22" rx="11" fill="#e11d2e" opacity=".9"/>
+    <text x="600" y="470" font-family="system-ui,sans-serif" font-size="19" fill="#6f6f7b"
+      text-anchor="middle" letter-spacing="3">ADD A PHOTO TO THE images/ FOLDER</text>
+  </svg>`);
+
+function imageCandidates(name){
+  const out = [];
+  if(typeof CAR_IMAGES !== "undefined" && CAR_IMAGES[name]) out.push(CAR_IMAGES[name]);
+  const s = slug(name);
+  out.push("images/" + s + ".jpg", "images/" + s + ".png", "images/" + s + ".webp");
+  return out;
+}
+/* try each candidate in turn, fall back to the built-in illustration.
+   The winner is remembered so later re-renders don't hunt for it again. */
+let heroSrc = null, heroIsFallback = false;
+function loadHero(img, name){
+  const bg = $("#herobg"); const sync = () => { if(bg) bg.src = img.src; };
+  const badge = on => { const b = $("#shot"); if(b) b.style.display = on ? "block" : "none"; };
+  if(heroSrc){ img.src = heroSrc; sync(); badge(heroIsFallback); return; }
+  const q = imageCandidates(name);
+  let i = 0;
+  const next = () => {
+    if(i >= q.length){
+      img.onerror = null; heroSrc = FALLBACK; heroIsFallback = true;
+      img.src = FALLBACK; sync(); badge(true); return;
+    }
+    img.src = q[i++];
+  };
+  img.onerror = next;
+  img.onload = () => { if(img.src !== FALLBACK){ heroSrc = img.src; heroIsFallback = false; sync(); badge(false); } };
+  next();
+}
+
+/* ---------- which car? read it off the URL ---------- */
+const P = new URLSearchParams(location.search);
+(function route(){
+  const want = P.get("car");
+  if(want){
+    const hit = CARS.find(c => norm(c[0]) === norm(want)) ||
+                CARS.find(c => [c[0], ...c[3]].some(n => norm(n) === norm(want)));
+    if(hit){ cur = { name:hit[0], ppf:hit[1], coat:hit[2], unsure:hit[4] === "?" }; return; }
+  }
+  const ppf = P.get("ppf"), coat = P.get("coat");
+  if(PPF_SEGMENTS[ppf] && COATING_SEGMENTS[coat])
+    cur = { name: P.get("name") || "Custom car", ppf, coat, unsure:false, custom:true };
+})();
+
+/* boot() is defined here but called at the very bottom of this script –
+   render() reaches for helpers declared further down, so everything has to
+   exist before the first paint. */
+function boot(){
+  if(!cur){
+    $("#page").innerHTML = `<div class="sechead"><h2>Not found</h2><h3>We couldn't match that car</h3>
+      <p>"${esc(P.get("car") || "")}" isn't in the car list. Go back and search again, or use
+      <b>"Car not in the list?"</b> to pick the segments by hand.</p></div>
+      <div class="act" style="border:0"><a href="index.html"><button>Back to search</button></a></div>`;
+    return;
+  }
+  document.title = cur.name + " – Detailing Devils";
+  build();
+  render();
+}
+
+/* ---------- build the service list (prices + copy, no HTML) ---------- */
+function basePriceOf(s){
+  if(s.price == null) return null;
+  if(typeof s.price === "number") return s.price;
+  return s.price[cur.ppf] ?? null;
+}
+function build(){
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  items = [];
+
+  /* ---- 01 Paint protection film (every finish, not just gloss) ---- */
+  Object.keys(PPF_PRODUCTS).forEach(k => {
+    const p = PPF_PRODUCTS[k], d = PPF_DETAILS[k] || {};
+    items.push({
+      group:"ppf", cat:"ppf", key:"ppf-" + k, scope:`ppf:${cur.ppf}:${k}`,
+      name:p.name, type:"Paint Protection Film \u00b7 " + (d.finish || "Gloss"),
+      base: p.seg ? ppfSeg[p.seg] : null,
+      lead:d.tagline, top:!!p.top, confirm:!!p.confirm, pgroup:p.group || "gloss", years:p.years,
+      specs:[["Warranty", p.warranty], ["Thickness", p.thickness], ["Finish", d.finish],
+             ["Coverage", d.coverage], ["Film type", d.film], ["Self-healing", d.selfHeal],
+             ["Turnaround", d.turnaround],
+             ["Segment", p.seg ? ppfSeg.name : "Not segment-priced"]],
+      includes:d.includes, covers:d.covers, benefits:d.benefits, notes:d.notes
+    });
+  });
+
+  /* ---- 02 Coatings ---- */
+  COATING_PACKAGES.forEach((p, i) => {
+    const d = COATING_DETAILS[p.name] || {};
+    items.push({
+      group:"coat", cat:"coat", key:"coat-" + i, scope:`coat:${cur.coat}:${i}`,
+      name:p.name, type:p.type, base:coatSeg.prices[i], lead:d.tagline, top:!!p.top,
+      specs:[["Warranty", p.warranty], ["Hardness", d.hardness], ["Layers", d.layers],
+             ["Turnaround", d.turnaround], ["Segment", coatSeg.name]],
+      includes:d.includes, covers:p.covers, benefits:d.benefits, aftercare:d.aftercare,
+      notes:["Glass, wheel and tyre coatings last 3\u20139 months \u2013 re-application is recommended and charged separately."]
+    });
+  });
+
+  /* ---- 03+ everything else, filed under its own section ---- */
+  OTHER_SERVICES.forEach(sv => {
+    const d = SERVICE_DETAILS[sv.name] || {};
+    const cat = SERVICE_CATS.find(c => c.id === sv.cat);
+    items.push({
+      group:"other", cat:sv.cat || "wash", key:"svc-" + slug(sv.name), scope:"svc:" + slug(sv.name),
+      name:sv.name, type:(cat ? cat.name : "Studio Service"), base:basePriceOf(sv),
+      lead:d.tagline, confirm:!!sv.confirm,
+      specs:[["Duration", d.duration], ["Warranty / durability", d.warranty]],
+      includes:d.includes, covers:d.covers, benefits:d.benefits, notes:d.notes
+    });
+  });
+}
+const priceOf = o => (o.scope in OV ? OV[o.scope] : o.base);
+const inCat = id => items.filter(o => o.cat === id);
+
+/* ---------- html bits ---------- */
+function list(a){ return `<ul>${a.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`; }
+function pills(a){ return `<div class="pills">${a.map(i => `<span>${esc(i)}</span>`).join("")}</div>`; }
+function specs(p){
+  const rows = p.filter(x => x[1] && x[1] !== "-" && x[1] !== "\u2014");
+  return rows.length ? `<div class="specs">${rows.map(x =>
+    `<div class="spec"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : "";
+}
+function priceBox(o){
+  const p = priceOf(o);
+  if(editing === o.key){
+    return `<div class="pricebox"><div class="plab">Set the price</div>
+      <div class="editrow"><span class="rupee">\u20b9</span>
+        <input type="number" min="0" step="500" value="${p ?? ""}" data-in="${o.key}" placeholder="0">
+      </div>
+      <div class="editrow">
+        <button class="sec" data-cancel="${o.key}">Cancel</button>
+        <button data-save="${o.key}">Save price</button>
+      </div></div>`;
+  }
+  return `<div class="pricebox">
+    ${p == null ? `<div class="big ask">Price on request</div>`
+                : `<div class="big">${inr(p)}</div>`}
+    <div class="plab">${p == null ? "Quoted after inspection" : "Price"}</div>
+    <div class="editrow">
+      <button class="lnk" data-edit="${o.key}">${p == null ? "Set a price" : "Edit price"}</button>
+    </div></div>`;
+}
+function svcHtml(o){
+  const p = priceOf(o), on = sel.has(o.key);
+  return `<section class="svc ${on ? "sel" : ""}" id="s-${o.key}" data-key="${o.key}">
+    ${o.top ? `<span class="ribbon">TOP PICK</span>` : ""}
+    <div class="svchead">
+      <div><h4>${esc(o.name)}</h4><div class="ty">${esc(o.type)}</div>
+        ${o.confirm ? `<span class="cfm">Confirm with Head Office</span>` : ""}</div>
+      ${priceBox(o)}
+    </div>
+    ${o.lead ? `<p class="lead">${esc(o.lead)}</p>` : ""}
+    ${specs(o.specs)}
+    <div class="cols">
+      ${o.includes ? `<div class="block"><h5>What's included</h5>${list(o.includes)}</div>` : ""}
+      ${o.covers   ? `<div class="block"><h5>Panels / areas covered</h5>${pills(o.covers)}</div>` : ""}
+      ${o.benefits ? `<div class="block"><h5>What you get</h5>${pills(o.benefits)}</div>` : ""}
+    </div>
+    ${(o.notes || []).map(n => `<div class="note">${esc(n)}</div>`).join("")}
+    ${o.aftercare ? `<div class="note">Aftercare: ${esc(o.aftercare)}</div>` : ""}
+    <div class="act">
+      ${p == null
+        ? `<button class="sec" disabled>No price yet</button><span class="hint">Set a price above to add it to a quote.</span>`
+        : `<button class="${on ? "off" : ""}" data-add="${o.key}">${on ? "\u2713 Added to quote \u2013 remove" : "+ Add to quote"}</button>`}
+    </div>
+  </section>`;
+}
+
+/* ---------- quick pick ---------- */
+function tilePrice(o){ const p = priceOf(o); return p == null ? `<div class="pp ask">On request</div>` : `<div class="pp">${inr(p)}</div>`; }
+function chip(o){
+  const p = priceOf(o);
+  return `<button class="ct sv" data-go="${o.key}"><b>${esc(o.name)}</b><em class="${p == null ? "ask" : ""}">${p == null ? "On request" : inr(p)}</em></button>`;
+}
+function quickHtml(){
+  const films = inCat("ppf").filter(o => ppfPick === "all" || o.pgroup === ppfPick);
+  const filmTiles = films.map(o => `<button class="qt ${o.top ? "rec" : ""}" data-go="${o.key}">
+      <div class="yr">${o.years && o.years !== "-"
+        ? esc(o.years) + `<small>yr warranty</small>`
+        : `<span class="sp">Special</span><small>made to order</small>`}</div>
+      <div class="nm">${esc(o.name)}</div>${tilePrice(o)}</button>`).join("")
+    || `<p class="hint">No film in this finish yet.</p>`;
+
+  const chips = PPF_GROUPS.filter(g => g.id === "all" || items.some(o => o.pgroup === g.id))
+    .map(g => `<button class="fch ${ppfPick === g.id ? "on" : ""}" data-pick="${g.id}">${esc(g.name)}</button>`).join("");
+
+  const coats = inCat("coat").map(o => {
+    const p = priceOf(o);
+    return `<button class="ct" data-go="${o.key}"><b>${esc(o.name)}</b><span>${esc(COATING_PACKAGES[+o.key.split("-")[1]].warranty)} warranty</span><em>${p == null ? "\u2013" : inr(p)}</em></button>`;
+  }).join("");
+
+  const rest = SERVICE_CATS.map(c => {
+    const list2 = inCat(c.id);
+    if(!list2.length) return "";
+    return `<div class="qlab">${esc(c.num)} \u00b7 ${esc(c.name)}</div><div class="cgrid">${list2.map(chip).join("")}</div>`;
+  }).join("");
+
+  return `<div class="quick">
+    <h2>Quick pick</h2><p>Everything this studio can do for this car \u2013 tap any option to jump straight to its full details.</p>
+    <div class="qlab">01 \u00b7 Paint protection film</div>
+    <div class="fchips">${chips}</div>
+    <div class="qgrid">${filmTiles}</div>
+    <div class="qlab">02 \u00b7 Ceramic &amp; graphene coatings</div><div class="cgrid">${coats}</div>
+    ${rest}
+  </div>`;
+}
+function goTo(key){
+  const el = document.getElementById("s-" + key); if(!el) return;
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+
+/* ---------- page ---------- */
+/* every section on the page, in order – used for the nav, the body and the spy */
+function sections(){
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const out = [
+    { id:"ppf", num:"01", name:"Paint Protection Film",
+      lead:`Dragon PPF in every finish we fit \u2013 gloss, matte, colour change and partial kits. Full-body gloss is priced for the <b>${esc(ppfSeg.name)}</b> segment; the other finishes are quoted after inspection.`,
+      cards:inCat("ppf").filter(o => ppfPick === "all" || o.pgroup === ppfPick) },
+    { id:"coat", num:"02", name:"Ceramic &amp; Graphene Coatings",
+      lead:`Priced for the <b>${esc(coatSeg.name)}</b> coating segment. Each package adds layers and surfaces \u2013 the warranty shown is for the painted-body coating.`,
+      cards:inCat("coat") }
+  ];
+  SERVICE_CATS.forEach(c => {
+    const cards = inCat(c.id);
+    if(cards.length) out.push({ id:c.id, num:c.num, name:c.name, lead:c.lead, cards:cards });
+  });
+  return out;
+}
+
+function render(){
+  const keep = window.scrollY;
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const secs = sections();
+  const nServices = items.filter(o => o.group === "other").length;
+
+  const body = secs.map(sec => `
+    <div class="sechead" id="${sec.id}">
+      <h2>Section ${sec.num}</h2>
+      <h3>${sec.name}</h3>
+      <p>${sec.lead}</p>
+      ${sec.id === "ppf" ? `<div class="fchips tight">${PPF_GROUPS.filter(g => g.id === "all" || items.some(o => o.pgroup === g.id)).map(g => `<button class="fch ${ppfPick === g.id ? "on" : ""}" data-pick="${g.id}">${esc(g.name)}</button>`).join("")}</div>` : ""}
+    </div>
+    ${sec.cards.map(svcHtml).join("") || `<p class="hint">Nothing in this section yet.</p>`}`).join("");
+
+  $("#page").innerHTML = `
+    <div class="hero">
+      <div class="media">
+        <img class="bg" id="herobg" alt="">
+        <img class="fg" id="heroimg" alt="${esc(cur.name)}">
+        <span class="shot" id="shot" style="display:none">Illustration \u2013 no photo yet</span>
+      </div>
+      <div class="herotext">
+        <div class="eyebrow">Price &amp; service details</div>
+        <h1>${esc(cur.name)}</h1>
+        <div class="tags">
+          <span class="tag">PPF \u00b7 ${esc(ppfSeg.name)}</span>
+          <span class="tag">Coating \u00b7 ${esc(coatSeg.name)}</span>
+        </div>
+        <div class="herostats">
+          <div><b>${inCat("ppf").length}</b><span>Films</span></div>
+          <div><b>${COATING_PACKAGES.length}</b><span>Coatings</span></div>
+          <div><b>${nServices}</b><span>Services</span></div>
+        </div>
+      </div>
+    </div>
+
+    ${quickHtml()}
+
+    ${cur.unsure ? `<div class="warn"><b>Segment assigned by us.</b> This car isn't named in the Dragon PPF / Coatings
+      price lists. Confirm the segment with the Studio Manager before quoting.</div>` : ""}
+    ${cur.custom ? `<div class="warn"><b>Manual segment selection.</b> Prices below come from the segments you picked,
+      not from a car record.</div>` : ""}
+
+    <div class="jump">${secs.map(sec => `<a href="#${sec.id}">${sec.num} ${sec.name}</a>`).join("")}</div>
+
+    ${body}`;
+
+  loadHero($("#heroimg"), cur.name);
+  window.scrollTo(0, keep);
+  updateTotal();
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if(!t) return;
+
+  if(t.dataset.go){ goTo(t.dataset.go); return; }
+  if(t.dataset.pick){ ppfPick = t.dataset.pick; render(); return; }
+  if(t.dataset.add){
+    const k = t.dataset.add, on = !sel.has(k);
+    on ? sel.add(k) : sel.delete(k);
+    const card = document.getElementById("s-" + k);          // swap in place, no re-render
+    if(card){
+      card.classList.toggle("sel", on);
+      t.className = on ? "off" : "";
+      t.textContent = on ? "✓ Added to quote – remove" : "+ Add to quote";
+    }
+    updateTotal(); return;
+  }
+  if(t.dataset.edit){ editing = t.dataset.edit; render();
+    const i = document.querySelector(`[data-in="${editing}"]`); if(i){ i.focus(); i.select(); } return; }
+  if(t.dataset.cancel){ editing = null; render(); return; }
+  if(t.dataset.save){
+    const o = items.find(x => x.key === t.dataset.save);
+    const raw = document.querySelector(`[data-in="${o.key}"]`).value.trim();
+    const v = Number(raw);
+    if(raw === "" || !isFinite(v) || v < 0){ delete OV[o.scope]; sel.delete(o.key); }
+    else OV[o.scope] = Math.round(v);
+    saveOV(); editing = null; render(); return;
+  }
+});
+document.addEventListener("keydown", e => {
+  if(!editing) return;
+  if(e.key === "Enter"){ const b = document.querySelector(`[data-save="${editing}"]`); if(b) b.click(); }
+  if(e.key === "Escape"){ editing = null; render(); }
+});
+
+/* ---------- total / print / WhatsApp ---------- */
+function chosen(){ return items.filter(o => sel.has(o.key) && priceOf(o) != null); }
+function total(){ return chosen().reduce((a, o) => a + priceOf(o), 0); }
+function updateTotal(){
+  const c = chosen();
+  $("#bar").style.display = c.length ? "block" : "none";
+  $("#tAmt").textContent = inr(total());
+  $("#tSub").textContent = `${c.length} service${c.length > 1 ? "s" : ""} selected`;
+}
+$("#bClear").onclick = () => { sel.clear(); render(); };
+function quoteText(){
+  return `*Detailing Devils – Quotation*\nCar: ${cur.name}\nDate: ${new Date().toLocaleDateString("en-IN")}\n\n`
+    + chosen().map(o => `• ${o.name}: ${inr(priceOf(o))}`).join("\n")
+    + `\n\n*Total: ${inr(total())}*\n\n+91 91852 92828 | www.detailingdevils.com`;
+}
+$("#bWa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(quoteText()), "_blank");
+function specVal(o, label){
+  const r = (o.specs || []).find(x => x[0] === label);
+  return r && r[1] && r[1] !== "-" && r[1] !== "\u2014" ? r[1] : null;
+}
+function qBlock(title, html){ return html ? `<div class="qb"><h5>${title}</h5>${html}</div>` : ""; }
+
+/* free add-ons that go out with every quotation */
+const FREEBIES = [
+  {n:"2",  t:"Premium Wash",            d:"Two full premium washes, on us"},
+  {n:"1",  t:"Interior Detailing",      d:"Complete interior detail \u00b7 redeem anytime"},
+  {n:"\u2605", t:"Interior PPF",        d:"Interior film protection \u2013 free of cost"}
+];
+
+function buildQuoteSheet(){
+  const c = chosen();
+  const photo = heroSrc || FALLBACK;
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const dt = new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"});
+  const ref = "DD-" + String(Date.now()).slice(-6);
+
+  const itemsHtml = c.map((o, n) => {
+    const war = specVal(o, "Warranty") || specVal(o, "Warranty / durability");
+    const extra = ["Thickness","Hardness","Layers","Finish","Duration","Turnaround"]
+      .map(k => { const v = specVal(o, k); return v ? `${k}: ${v}` : null; })
+      .filter(Boolean).join("  \u00b7  ");
+    const inc = (o.includes || []).length
+      ? `<ul>${o.includes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : "";
+    const cov = (o.covers || []).length
+      ? `<div class="qp">${o.covers.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
+    const ben = (o.benefits || []).length
+      ? `<div class="qp ben">${o.benefits.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : "";
+    const right = cov || ben;
+    return `<div class="qitem">
+      <div class="qtop">
+        <div class="qnm"><span class="qno">${n + 1}</span>
+          <div><h3>${esc(o.name)}</h3><span class="qty">${esc(o.type)}${extra ? " \u00b7 " + esc(extra) : ""}</span></div>
+        </div>
+        <div class="qpr"><b>${inr(priceOf(o))}</b><small>PRICE</small></div>
+      </div>
+      <div class="qbody">
+        ${war ? `<div class="qwar"><span class="shld">\u2713</span><span><b>Warranty cover:</b> ${esc(war)}${o.aftercare ? " \u00b7 Aftercare: " + esc(o.aftercare) : ""}</span></div>` : ""}
+        <div class="qcols ${right ? "" : "one"}">
+          ${qBlock("What we provide in this service", inc)}
+          ${qBlock(cov ? "What we cover" : "Key benefits", cov || ben)}
+        </div>
+        ${cov && ben ? `<div class="qcols one" style="margin-top:5px">${qBlock("Key benefits", ben)}</div>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+
+  const freeHtml = `<div class="qfree">
+    <div class="qfh"><span class="gift">\u2726</span><b>COMPLIMENTARY WITH THIS QUOTATION</b><small>No extra charge</small></div>
+    <div class="qfg">${FREEBIES.map(f => `<div class="qf"><span class="tag">FREE</span>
+      <b>${f.n}</b><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></div>`).join("")}</div>
+  </div>`;
+
+  return `<div id="qsheet">
+    <div class="qhead">
+      <img src="images/logo.png" alt="Detailing Devils">
+      <div class="qh2"><b>QUOTATION</b>${dt} \u00b7 Ref ${ref}<br><em>Prime Studio</em> \u00b7 Pune, Wakad</div>
+    </div>
+
+    <div class="qcar">
+      <div class="qpic"><img src="${photo}" alt=""></div>
+      <div class="qinfo">
+        <div class="qeyeb">PREPARED FOR</div>
+        <h1>${esc(cur.name)}</h1>
+        <div class="qchips">
+          <span><i>PPF</i> ${esc(ppfSeg.name)}</span><span><i>Coating</i> ${esc(coatSeg.name)}</span>
+          <span><i>Services</i> ${c.length}</span><span><i>Free add-ons</i> ${FREEBIES.length}</span>
+        </div>
+      </div>
+    </div>
+
+    ${itemsHtml}
+    ${freeHtml}
+
+    <div class="qtot">
+      <div class="ql"><b>Grand Total</b><small>${c.length} service${c.length > 1 ? "s" : ""} \u00b7 ${FREEBIES.length} complimentary add-ons included</small></div>
+      <div class="qr"><b>${inr(total())}</b><small>ALL INCLUSIVE</small></div>
+    </div>
+
+    <div class="qfoot">
+      <span><b>+91 91852 92828</b> \u00b7 www.detailingdevils.com</span>
+    </div>
+  </div>`;
+}
+
+/* shrink the sheet so everything lands on a single A4 page */
+function fitOnePage(){
+  const sheet = document.getElementById("qsheet");
+  if(!sheet) return;
+  sheet.style.transform = "none";
+  const MAX = 277 / 25.4 * 96;                 // A4 height minus 10mm margins, in px
+  const h = sheet.getBoundingClientRect().height;
+  if(h > MAX){
+    const f = Math.max(0.4, MAX / h);
+    sheet.style.transform = `scale(${f})`;
+    document.getElementById("quote").style.height = (h * f) + "px";
+  } else {
+    document.getElementById("quote").style.height = "";
+  }
+}
+
+$("#bPrint").onclick = () => {
+  if(!chosen().length) return;
+  const q = $("#quote");
+  q.innerHTML = buildQuoteSheet();
+  q.style.display = "block";                   // measurable while we size it
+  const img = q.querySelector(".qpic img");
+  let done = false;
+  const go = () => {
+    if(done) return; done = true;
+    fitOnePage();
+    window.print();
+    q.style.display = "";
+  };
+  if(img && !img.complete){ img.onload = img.onerror = go; setTimeout(go, 1200); }
+  else go();
+};
+
+/* ---------- back-to-top + active jump link ---------- */
+window.addEventListener("scroll", () => {
+  $("#totop").classList.toggle("show", scrollY > 700);
+  let c2 = null;
+  sections().forEach(sec => { const e = document.getElementById(sec.id); if(e && e.getBoundingClientRect().top < 140) c2 = sec.id; });
+  document.querySelectorAll(".jump a").forEach(a => a.classList.toggle("act2", a.getAttribute("href") === "#" + c2));
+}, {passive:true});
+$("#totop").onclick = () => scrollTo({top:0, behavior:"smooth"});
+
+/* ---------- go ---------- */
+boot();
+</script>
+
+<script>
+window.addEventListener('error',function(e){
+  document.documentElement.innerHTML='<body style="background:#fff;color:#b00;font:13px monospace;padding:10px">JS ERROR: '+(e.message||'')+'<br>at '+(e.filename||'')+':'+(e.lineno||'')+'</body>';
+});
+setTimeout(function(){
+  if(!document.getElementById('page').innerHTML.trim())
+    document.documentElement.innerHTML='<body style="background:#fff;color:#b00;font:13px monospace;padding:10px">PAGE EMPTY, no error captured</body>';
+  else document.documentElement.innerHTML='<body style="background:#fff;color:#070;font:14px monospace;padding:10px">RENDER OK - sections: '+document.querySelectorAll('.sechead').length+', cards: '+document.querySelectorAll('.svc').length+'</body>';
+},1200);
+</script>
+</body>
+</html>
