@@ -620,7 +620,7 @@ function build(){
       name:p.name, type:"Paint Protection Film \u00b7 " + (d.finish || "Gloss"),
       base: p.seg ? ppfSeg[p.seg] : null,
       lead:d.tagline, top:!!p.top, confirm:!!p.confirm, pgroup:p.group || "gloss", years:p.years,
-      specs:[["Warranty", p.warranty], ["Thickness", p.thickness], ["Finish", d.finish],
+      specs:[["Brand", p.brand], ["Warranty", p.warranty], ["Thickness", p.thickness], ["Finish", d.finish],
              ["Coverage", d.coverage], ["Film type", d.film], ["Self-healing", d.selfHeal],
              ["Turnaround", d.turnaround],
              ["Segment", p.seg ? ppfSeg.name : "Not segment-priced"]],
@@ -892,10 +892,55 @@ function updateTotal(){
   $("#tSub").textContent = `${c.length} service${c.length > 1 ? "s" : ""} selected`;
 }
 $("#bClear").onclick = () => { sel.clear(); render(); };
+/* WhatsApp quotation - the same detail the PDF carries, in plain text.
+   WhatsApp markup: *bold*, _italic_. Short lines so phones don't wrap badly. */
 function quoteText(){
-  return `*Detailing Devils – Quotation*\nCar: ${cur.name}\nDate: ${new Date().toLocaleDateString("en-IN")}\n\n`
-    + chosen().map(o => `• ${o.name}: ${inr(priceOf(o))}`).join("\n")
-    + `\n\n*Total: ${inr(total())}*\n\n+91 91852 92828 | www.detailingdevils.com`;
+  const c = chosen();
+  const ppfSeg = PPF_SEGMENTS[cur.ppf], coatSeg = COATING_SEGMENTS[cur.coat];
+  const bikeSeg = BIKE_SEGMENTS[cur.bseg];
+  const RULE = "\u2014".repeat(12);
+  const L = [];
+
+  L.push("*DETAILING DEVILS \u2013 QUOTATION*");
+  L.push("Prime Studio \u00b7 Pune, Wakad");
+  L.push("");
+  L.push(`*${cur.bike ? "Bike" : "Car"}:* ${cur.name}`);
+  L.push(cur.bike
+    ? `*Segment:* ${bikeSeg ? bikeSeg.name : "Two-wheeler"}`
+    : `*Segment:* PPF ${ppfSeg.name} \u00b7 Coating ${coatSeg.name}`);
+  L.push(`*Date:* ${new Date().toLocaleDateString("en-IN")}`);
+  L.push("");
+
+  c.forEach((o, i) => {
+    L.push(RULE);
+    L.push(`*${i + 1}. ${o.name}*`);
+    L.push(`_${o.type}_`);
+    const row = (label, v) => { if(v) L.push(`${label}: ${v}`); };
+    row("Brand", specVal(o, "Brand"));
+    row("Thickness", specVal(o, "Thickness"));
+    row("Finish", specVal(o, "Finish"));
+    row("Hardness", specVal(o, "Hardness"));
+    row("Layers", specVal(o, "Layers"));
+    row("Coverage", specVal(o, "Coverage"));
+    row("Self-healing", specVal(o, "Self-healing"));
+    row("Warranty", specVal(o, "Warranty") || specVal(o, "Warranty / durability"));
+    row("Application time", specVal(o, "Turnaround") || specVal(o, "Duration"));
+    if(o.covers && o.covers.length)
+      row("Covers", o.covers.slice(0, 8).join(", ") + (o.covers.length > 8 ? " + more" : ""));
+    L.push(`*Price: ${inr(priceOf(o))}*`);
+  });
+
+  L.push(RULE);
+  L.push(`*TOTAL: ${inr(total())}*`);
+  L.push("");
+  L.push("*Free with this quotation:*");
+  freebies().forEach(f => L.push(
+    `\u2022 ${isFinite(+f.n) ? f.n + " \u00d7 " : ""}${f.t} \u2013 ${f.d}`));
+  L.push("");
+  L.push("All prices in INR. Valid 15 days.");
+  L.push("+91 91852 92828");
+  L.push("www.detailingdevils.com");
+  return L.join("\n");
 }
 $("#bWa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(quoteText()), "_blank");
 function specVal(o, label){

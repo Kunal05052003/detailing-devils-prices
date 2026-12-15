@@ -43,39 +43,44 @@ const PPF_SEGMENTS = {
 const PPF_PRODUCTS = {
   lite: {
     name: "Dragon PPF – Immortal Lite", seg: "lite", group: "gloss", years: "5",
-    warranty: "5 Year Warranty", thickness: "7 mil (178 micron)"
+    brand: "Dragon PPF", warranty: "5 Year Warranty", thickness: "7 mil (178 micron)"
   },
   pro: {
     name: "Dragon PPF – Immortal Pro", seg: "pro", group: "gloss", years: "8", top: true,
-    warranty: "8 Year Warranty", thickness: "8.5 mil (216 micron)"
+    brand: "Dragon PPF", warranty: "8 Year Warranty", thickness: "8.5 mil (216 micron)"
   },
   matte: {
     name: "Dragon PPF – Haze (Matte)", seg: null, group: "matte", years: "5-8",
-    warranty: "5-8 Year Warranty (grade dependent)", thickness: "7 - 8.5 mil"
+    brand: "Dragon PPF", warranty: "5-8 Year Warranty (grade dependent)",
+    thickness: "7 - 8.5 mil (178 - 216 micron)"
   },
   colour: {
     name: "Dragon PPF – Colour Change", seg: null, group: "colour", years: "5",
-    warranty: "5 Year Warranty", thickness: "7 - 8 mil"
+    brand: "Dragon PPF", warranty: "5 Year Warranty", thickness: "7 - 8 mil (178 - 203 micron)"
   },
   photochromic: {
     name: "Photochromic Colour-Flip Film", seg: null, group: "special", years: "-", confirm: true,
-    warranty: "Confirm with Head Office", thickness: "Confirm with Head Office"
+    brand: "Confirm with Head Office", warranty: "Confirm with Head Office",
+    thickness: "Confirm with Head Office"
   },
   front: {
     name: "PPF Front Kit (Partial)", seg: null, group: "partial", years: "5-8",
-    warranty: "Same as the film grade chosen", thickness: "7 / 8.5 mil"
+    brand: "Dragon PPF (grade as chosen)", warranty: "Same as the film grade chosen",
+    thickness: "7 / 8.5 mil (178 / 216 micron)"
   },
   panel: {
     name: "PPF Panel-Wise (Per Panel)", seg: null, group: "partial", years: "5-8",
-    warranty: "Same as the film grade chosen", thickness: "7 / 8.5 mil"
+    brand: "Dragon PPF (grade as chosen)", warranty: "Same as the film grade chosen",
+    thickness: "7 / 8.5 mil (178 / 216 micron)"
   },
   interior: {
     name: "Interior PPF", seg: null, group: "partial", years: "1-3",
-    warranty: "1-3 Years", thickness: "6 - 8 mil"
+    brand: "Confirm with Head Office", warranty: "1-3 Years",
+    thickness: "6 - 8 mil (152 - 203 micron)"
   },
   lights: {
     name: "Head Light & Tail Light PPF", seg: null, group: "partial", years: "3-5",
-    warranty: "3-5 Years", thickness: "7 - 8.5 mil"
+    brand: "Dragon PPF", warranty: "3-5 Years", thickness: "7 - 8.5 mil (178 - 216 micron)"
   }
 };
 
